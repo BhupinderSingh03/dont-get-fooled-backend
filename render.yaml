@@ -24,6 +24,8 @@ services:
         sync: false
       - key: SITE_URL          # your public address, e.g. https://dont-get-fooled.onrender.com
         sync: false
+      - key: GOOGLE_SITE_VERIFICATION   # from Search Console's "HTML tag" option (only the content="..." value)
+        sync: false
       - key: GRIEVANCE_OFFICER_NAME
         sync: false
       - key: GRIEVANCE_OFFICER_EMAIL

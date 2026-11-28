@@ -11,6 +11,8 @@ data class DgfProperties(
     val scamCheck: ScamCheck,
     val cors: Cors,
     val grievance: Grievance = Grievance(),
+    /** Content of Google Search Console's verification meta tag, if set. */
+    val googleSiteVerification: String = "",
 ) {
     /** Grievance officer shown on /about (India's IT Rules expect platforms to publish one). */
     data class Grievance(val name: String = "", val email: String = "")

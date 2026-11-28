@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title th:text="${title}">Don't Get Fooled</title>
     <meta name="description" th:content="${description}">
+    <meta name="google-site-verification" th:if="${!#strings.isEmpty(googleSiteVerification)}" th:content="${googleSiteVerification}">
     <meta property="og:site_name" content="Don't Get Fooled">
     <meta property="og:title" th:content="${title}">
     <meta property="og:description" th:content="${description}">

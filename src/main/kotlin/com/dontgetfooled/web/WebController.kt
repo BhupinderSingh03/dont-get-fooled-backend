@@ -199,6 +199,9 @@ class WebModelAdvice(private val props: DgfProperties) {
     @ModelAttribute("siteUrl")
     fun siteUrl() = props.siteUrl
 
+    @ModelAttribute("googleSiteVerification")
+    fun googleSiteVerification() = props.googleSiteVerification
+
     @ModelAttribute("grievance")
     fun grievance() = props.grievance
 }

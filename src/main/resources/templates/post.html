@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title th:text="${post.title} + ' | Don\'t Get Fooled'">Post</title>
     <meta name="description" th:content="${post.summary != null ? post.summary : #strings.abbreviate(post.theTrick, 160)}">
+    <meta name="google-site-verification" th:if="${!#strings.isEmpty(googleSiteVerification)}" th:content="${googleSiteVerification}">
     <link rel="canonical" th:href="${canonicalUrl}">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Don't Get Fooled">
