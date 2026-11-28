@@ -13,7 +13,9 @@
         <ul><li th:each="e : ${errors}" th:text="${e}">Error</li></ul>
     </div>
 
-    <form method="post" th:action="@{/write}" th:object="${form}" class="form">
+    <p class="error" th:if="${param.tooLarge}">That image is too large. Please upload one under 5 MB.</p>
+
+    <form method="post" th:action="@{/write}" th:object="${form}" class="form" enctype="multipart/form-data">
         <label>Title <span class="hint">A clear hook, e.g. "How fake KYC calls empty your account"</span>
             <input type="text" th:field="*{title}" maxlength="200" required></label>
 
@@ -48,6 +50,9 @@
 
         <label>Sources <span class="hint">One link per line. Required for "Fact" posts.</span>
             <textarea th:field="*{evidenceLinks}" rows="3"></textarea></label>
+
+        <label>Image <span class="hint">Optional. JPG or PNG, up to 5 MB, e.g. a screenshot of a scam message. Hide phone numbers, names and account details first. Posts with images are checked by a moderator.</span>
+            <input type="file" name="image" accept="image/jpeg,image/png"></label>
 
         <label>Your badge <span class="hint">Optional, e.g. "Bank employee, 8 yrs"</span>
             <input type="text" th:field="*{writerBadge}" maxlength="100"></label>

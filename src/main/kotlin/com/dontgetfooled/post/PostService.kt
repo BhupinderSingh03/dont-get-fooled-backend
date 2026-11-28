@@ -5,17 +5,22 @@ import com.dontgetfooled.ai.PostReviewInput
 import com.dontgetfooled.ai.PostReviewResult
 import com.dontgetfooled.ai.ReviewDecision
 import com.dontgetfooled.common.NotFoundException
+import com.dontgetfooled.image.PostImageRepository
+import com.dontgetfooled.image.ProcessedImage
 import org.springframework.data.domain.Page
 import org.springframework.data.domain.PageRequest
 import org.springframework.data.domain.Sort
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional
+import org.springframework.transaction.support.TransactionTemplate
 import java.util.UUID
 
 @Service
 class PostService(
     private val repository: PostRepository,
+    private val imageRepository: PostImageRepository,
     private val aiClient: AiClient,
+    private val transactions: TransactionTemplate,
 ) {
 
     /**
@@ -23,7 +28,7 @@ class PostService(
      * stricter by the platform's own fixed rules, never looser.
      * Not wrapped in a transaction: the AI call can take seconds and must not hold a DB connection.
      */
-    fun submit(request: CreatePostRequest): SubmissionResponse {
+    fun submit(request: CreatePostRequest, image: ProcessedImage? = null): SubmissionResponse {
         val post = Post(
             title = request.title.trim(),
             category = request.category,
@@ -47,7 +52,7 @@ class PostService(
                 evidenceLinks = post.evidenceLinks,
             ),
         )
-        val (decision, notes) = applyPlatformRules(post, aiResult)
+        val (decision, notes) = applyPlatformRules(post, aiResult, hasImage = image != null)
 
         post.reviewNotes = notes.joinToString("\n").ifBlank { null }
         post.summary = aiResult.summary
@@ -57,11 +62,16 @@ class PostService(
             ReviewDecision.NEEDS_CHANGES -> post.status = PostStatus.NEEDS_CHANGES
             ReviewDecision.HUMAN_REVIEW -> post.status = PostStatus.PENDING_REVIEW
         }
-        repository.save(post)
+        post.hasImage = image != null
+        // Post and image are saved together: never a post pointing at a missing image
+        transactions.executeWithoutResult {
+            repository.save(post)
+            if (image != null) imageRepository.save(post.id, image)
+        }
         return SubmissionResponse(post.id, post.status, notes)
     }
 
-    private fun applyPlatformRules(post: Post, ai: PostReviewResult): Pair<ReviewDecision, List<String>> {
+    private fun applyPlatformRules(post: Post, ai: PostReviewResult, hasImage: Boolean): Pair<ReviewDecision, List<String>> {
         var decision = ai.decision
         val notes = ai.notes.toMutableList()
         if (post.claimLabel == ClaimLabel.FACT && post.evidenceLinks.isEmpty()) {
@@ -73,8 +83,21 @@ class PostService(
             decision = decision.strictest(ReviewDecision.HUMAN_REVIEW)
             notes += "Government posts are checked by a moderator before publishing."
         }
+        if (hasImage) {
+            // Images can show names, faces or worse; a person checks them before they go public
+            decision = decision.strictest(ReviewDecision.HUMAN_REVIEW)
+            notes += "Posts with images are checked by a moderator before publishing."
+        }
         return decision to notes.distinct()
     }
+
+    /** Image bytes for a post, if it has one and the viewer may see it. */
+    @Transactional(readOnly = true)
+    fun findImage(id: UUID, includeUnpublished: Boolean) =
+        repository.findById(id)
+            .filter { it.hasImage && (includeUnpublished || it.status == PostStatus.PUBLISHED) }
+            .map { imageRepository.find(id) }
+            .orElse(null)
 
     @Transactional(readOnly = true)
     fun getPublished(id: UUID): PostResponse =

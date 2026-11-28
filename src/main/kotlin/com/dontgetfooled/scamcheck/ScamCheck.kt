@@ -2,6 +2,7 @@ package com.dontgetfooled.scamcheck
 
 import com.dontgetfooled.ai.AiClient
 import com.dontgetfooled.ai.ScamVerdict
+import com.dontgetfooled.common.NotFoundException
 import com.dontgetfooled.common.RateLimiter
 import com.dontgetfooled.common.TooManyRequestsException
 import com.dontgetfooled.config.DgfProperties
@@ -54,10 +55,12 @@ class ScamCheckService(
 class ScamCheckController(
     private val service: ScamCheckService,
     private val rateLimiter: RateLimiter,
+    private val props: DgfProperties,
 ) {
 
     @PostMapping
     fun check(@Valid @RequestBody request: ScamCheckRequest, http: HttpServletRequest): ScamCheckResponse {
+        if (!props.scamCheck.enabled) throw NotFoundException("The scam checker is not available right now.")
         // Behind a proxy/CDN, enable server.forward-headers-strategy so remoteAddr is the real client IP
         if (!rateLimiter.tryAcquire(http.remoteAddr)) {
             throw TooManyRequestsException("Too many checks. Please wait a minute and try again.")

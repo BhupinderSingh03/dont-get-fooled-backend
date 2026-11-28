@@ -101,6 +101,9 @@ class Post(
     @Column(name = "point", nullable = false)
     var cardPoints: MutableList<String> = mutableListOf(),
 
+    @Column(name = "has_image", nullable = false)
+    var hasImage: Boolean = false,
+
     @Column(name = "helped_count", nullable = false)
     var helpedCount: Int = 0,
 

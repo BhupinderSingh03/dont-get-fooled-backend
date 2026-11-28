@@ -35,6 +35,7 @@
 </footer>
 
 <article th:fragment="card(p)" class="card">
+    <a th:if="${p.imageUrl}" th:href="@{/posts/{id}(id=${p.id})}" class="card-image"><img th:src="${p.imageUrl}" alt="" loading="lazy"></a>
     <div class="tags">
         <span class="tag" th:text="${p.category.displayName}">Category</span>
         <span class="tag tag-label" th:text="${p.claimLabel.name()}">FACT</span>

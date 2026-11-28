@@ -12,6 +12,8 @@
     <meta property="og:title" th:content="${post.title}">
     <meta property="og:description" th:content="${post.summary != null ? post.summary : #strings.abbreviate(post.theTrick, 160)}">
     <meta property="og:url" th:content="${canonicalUrl}">
+    <meta property="og:image" th:if="${ogImage}" th:content="${ogImage}">
+    <meta name="twitter:card" th:if="${ogImage}" content="summary_large_image">
     <link rel="stylesheet" th:href="@{/css/site.css}">
 </head>
 <body>
@@ -25,6 +27,7 @@
         </div>
         <h1 th:text="${post.title}">Title</h1>
         <p class="muted" th:if="${post.writerBadge}">Written by: <strong th:text="${post.writerBadge}">Badge</strong></p>
+        <img class="post-image" th:if="${post.imageUrl}" th:src="${post.imageUrl}" th:alt="${post.title}">
         <p class="lead" th:if="${post.summary}" th:text="${post.summary}">Summary</p>
 
         <h2>The trick</h2>

@@ -5,7 +5,14 @@
 <header th:replace="~{fragments :: header}"></header>
 
 <main class="wrap">
-    <section class="hero">
+    <section class="hero" th:if="${!scamCheckEnabled}">
+        <h1>How ordinary people get fooled, explained</h1>
+        <p class="lead">Scams, builders, banks and government systems: plain-language explainers, with sources, so you can spot the trick before it costs you.</p>
+        <p><a class="btn" th:href="@{/write}">Know a trick from your field? Share it</a></p>
+    </section>
+
+    <!-- Scam checker: hidden until SCAM_CHECK_ENABLED=true (needs AI to be reliable) -->
+    <section class="hero" th:if="${scamCheckEnabled}">
         <h1>Got a suspicious message?</h1>
         <p class="lead">Paste it below. We'll tell you if it looks like a scam and what to do.</p>
         <form method="post" th:action="@{/check}" class="checker">

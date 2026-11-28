@@ -8,6 +8,10 @@ spring:
     hikari:
       # Small pool: free Postgres tiers allow few connections
       maximum-pool-size: 5
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
   jpa:
     open-in-view: false
     hibernate:
@@ -52,5 +56,6 @@ dgf:
   scam-check:
     # Max checks per IP per minute
     rate-limit-per-minute: ${SCAM_CHECK_RATE_LIMIT:10}
+    enabled: ${SCAM_CHECK_ENABLED:false}
   cors:
     allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:3000}

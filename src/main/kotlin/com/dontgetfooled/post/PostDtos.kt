@@ -45,6 +45,8 @@ data class PostResponse(
     val writerBadge: String?,
     val summary: String?,
     val cardPoints: List<String>,
+    /** Relative URL of the post's image, or null when it has none. */
+    val imageUrl: String?,
     val helpedCount: Int,
     val seenTooCount: Int,
     val publishedAt: Instant?,
@@ -82,6 +84,7 @@ fun Post.toResponse() = PostResponse(
     writerBadge = writerBadge,
     summary = summary,
     cardPoints = cardPoints.toList(),
+    imageUrl = if (hasImage) "/images/posts/$id.jpg" else null,
     helpedCount = helpedCount,
     seenTooCount = seenTooCount,
     publishedAt = publishedAt,

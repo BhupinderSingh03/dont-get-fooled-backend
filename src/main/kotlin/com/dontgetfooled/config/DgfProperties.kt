@@ -28,7 +28,11 @@ data class DgfProperties(
         val baseUrl: String,
     )
 
-    data class ScamCheck(val rateLimitPerMinute: Int)
+    data class ScamCheck(
+        val rateLimitPerMinute: Int,
+        /** Off for now: the keyword-only checker is too easy to fool. Turn on with SCAM_CHECK_ENABLED=true. */
+        val enabled: Boolean = false,
+    )
 
     data class Cors(val allowedOrigins: List<String>)
 }

@@ -12,3 +12,4 @@ dgf:
     provider: rule-based
   scam-check:
     rate-limit-per-minute: 3
+    enabled: true

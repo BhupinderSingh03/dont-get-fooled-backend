@@ -3,6 +3,9 @@ package com.dontgetfooled.web
 import com.dontgetfooled.common.NotFoundException
 import com.dontgetfooled.common.RateLimiter
 import com.dontgetfooled.config.DgfProperties
+import com.dontgetfooled.image.ImageProcessor
+import com.dontgetfooled.image.InvalidImageException
+import com.dontgetfooled.image.ProcessedImage
 import com.dontgetfooled.post.Category
 import com.dontgetfooled.post.ClaimLabel
 import com.dontgetfooled.post.CreatePostRequest
@@ -22,6 +25,7 @@ import org.springframework.web.bind.annotation.PathVariable
 import org.springframework.web.bind.annotation.PostMapping
 import org.springframework.web.bind.annotation.RequestParam
 import org.springframework.web.bind.annotation.ResponseBody
+import org.springframework.web.multipart.MultipartFile
 import org.springframework.web.server.ResponseStatusException
 import java.net.URLEncoder
 import java.nio.charset.StandardCharsets
@@ -35,6 +39,7 @@ class WebController(
     private val scamCheckRateLimiter: RateLimiter,
     private val validator: Validator,
     private val props: DgfProperties,
+    private val imageProcessor: ImageProcessor,
 ) {
     private val voteLimiter = RateLimiter(limitPerMinute = 30)
 
@@ -46,6 +51,7 @@ class WebController(
 
     @PostMapping("/check")
     fun check(@RequestParam(defaultValue = "") message: String, http: HttpServletRequest, model: Model): String {
+        if (!props.scamCheck.enabled) return "redirect:/"
         model.addAttribute("message", message)
         when {
             message.isBlank() -> model.addAttribute("checkError", "Paste the message you received.")
@@ -63,6 +69,7 @@ class WebController(
         val url = "${props.siteUrl}/posts/${post.id}"
         model.addAttribute("post", post)
         model.addAttribute("canonicalUrl", url)
+        model.addAttribute("ogImage", post.imageUrl?.let { props.siteUrl + it })
         model.addAttribute("whatsappUrl", whatsappLink(post, url))
         return "post"
     }
@@ -93,12 +100,24 @@ class WebController(
     }
 
     @PostMapping("/write")
-    fun write(@ModelAttribute("form") form: WriteForm, model: Model): String {
+    fun write(
+        @ModelAttribute("form") form: WriteForm,
+        @RequestParam(required = false) image: MultipartFile?,
+        model: Model,
+    ): String {
         val category = Category.entries.firstOrNull { it.name == form.category }
         val label = ClaimLabel.entries.firstOrNull { it.name == form.claimLabel }
         val errors = mutableListOf<String>()
         if (category == null) errors += "Choose a category."
         if (label == null) errors += "Choose what kind of post this is (fact, experience or opinion)."
+        var processedImage: ProcessedImage? = null
+        if (image != null && !image.isEmpty) {
+            try {
+                processedImage = imageProcessor.process(image.bytes)
+            } catch (e: InvalidImageException) {
+                errors += "Image: ${e.message}"
+            }
+        }
         if (errors.isEmpty()) {
             val request = CreatePostRequest(
                 title = form.title,
@@ -113,7 +132,7 @@ class WebController(
             )
             errors += validator.validate(request).map { "${fieldName(it.propertyPath.toString())}: ${it.message}" }.sorted()
             if (errors.isEmpty()) {
-                model.addAttribute("submission", postService.submit(request))
+                model.addAttribute("submission", postService.submit(request, processedImage))
                 return "submitted"
             }
         }
@@ -195,6 +214,9 @@ class WebModelAdvice(private val props: DgfProperties) {
 
     @ModelAttribute("labels")
     fun labels() = ClaimLabel.entries
+
+    @ModelAttribute("scamCheckEnabled")
+    fun scamCheckEnabled() = props.scamCheck.enabled
 
     @ModelAttribute("siteUrl")
     fun siteUrl() = props.siteUrl
