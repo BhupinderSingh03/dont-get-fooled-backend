@@ -32,7 +32,7 @@ class SeedAndSlugTest {
         loader.load()
         val first = repository.findAll()
         loader.load()
-        assertEquals(first.size, repository.count(), "loading twice must not duplicate posts")
+        assertEquals(first.size.toLong(), repository.count(), "loading twice must not duplicate posts")
         assertTrue(first.size >= 10)
         assertTrue(first.filter { it.category.name != "GOVERNMENT" }.all { it.status == PostStatus.PUBLISHED })
         assertTrue(first.all { it.evidenceLinks.isNotEmpty() && it.protectionSteps.isNotEmpty() })

@@ -59,7 +59,7 @@ class WebPagesTest {
 
         // Old id-based link redirects permanently to the readable address
         mvc.get("/posts/$id").andExpect {
-            status { isMovedPermanently() }
+            status { isEqualTo(301) }
             redirectedUrl("/posts/$slug")
         }
         mvc.get("/posts/$slug").andExpect {
