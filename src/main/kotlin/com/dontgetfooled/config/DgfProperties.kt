@@ -5,6 +5,8 @@ import org.springframework.boot.context.properties.ConfigurationProperties
 @ConfigurationProperties(prefix = "dgf")
 data class DgfProperties(
     val adminKey: String,
+    /** Public address of the site, used for canonical links, share links and the sitemap. */
+    val siteUrl: String,
     val ai: Ai,
     val scamCheck: ScamCheck,
     val cors: Cors,

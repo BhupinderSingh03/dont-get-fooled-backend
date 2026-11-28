@@ -14,17 +14,26 @@ import jakarta.persistence.Table
 import java.time.Instant
 import java.util.UUID
 
-enum class Category {
-    ONLINE_SCAMS,
-    HOUSING,
-    MONEY,
-    TECH_AI,
-    GOVERNMENT,
-    HEALTH_EDUCATION,
+enum class Category(val displayName: String, val slug: String) {
+    ONLINE_SCAMS("Online & UPI scams", "online-scams"),
+    HOUSING("Housing & builders", "housing"),
+    MONEY("Money & finance", "money"),
+    TECH_AI("Tech & AI", "tech-ai"),
+    GOVERNMENT("Government & schemes", "government"),
+    HEALTH_EDUCATION("Health & education", "health-education"),
+    ;
+
+    companion object {
+        fun fromSlug(slug: String): Category? = entries.firstOrNull { it.slug == slug }
+    }
 }
 
 /** What kind of claim the post makes. Shown to readers on every post. */
-enum class ClaimLabel { FACT, EXPERIENCE, OPINION }
+enum class ClaimLabel(val displayName: String) {
+    FACT("Fact: backed by sources"),
+    EXPERIENCE("Experience: seen first-hand"),
+    OPINION("Opinion: the writer's analysis"),
+}
 
 enum class PostStatus {
     /** AI check flagged it; waits for a human moderator. */

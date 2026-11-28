@@ -11,6 +11,8 @@ import jakarta.servlet.http.HttpServletRequest
 import jakarta.validation.Valid
 import jakarta.validation.constraints.NotBlank
 import jakarta.validation.constraints.Size
+import org.springframework.context.annotation.Bean
+import org.springframework.context.annotation.Configuration
 import org.springframework.stereotype.Service
 import org.springframework.web.bind.annotation.PostMapping
 import org.springframework.web.bind.annotation.RequestBody
@@ -51,9 +53,8 @@ class ScamCheckService(
 @RequestMapping("/api/scam-check")
 class ScamCheckController(
     private val service: ScamCheckService,
-    props: DgfProperties,
+    private val rateLimiter: RateLimiter,
 ) {
-    private val rateLimiter = RateLimiter(props.scamCheck.rateLimitPerMinute)
 
     @PostMapping
     fun check(@Valid @RequestBody request: ScamCheckRequest, http: HttpServletRequest): ScamCheckResponse {
@@ -63,4 +64,11 @@ class ScamCheckController(
         }
         return service.check(request.message)
     }
+}
+
+@Configuration
+class ScamCheckConfig {
+    /** One shared limit for the API and the website form, so the two can't be used to double the quota. */
+    @Bean
+    fun scamCheckRateLimiter(props: DgfProperties) = RateLimiter(props.scamCheck.rateLimitPerMinute)
 }

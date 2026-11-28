@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments :: head('Thanks for sharing | Don\'t Get Fooled', 'Your post was submitted.')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+
+<main class="wrap narrow" th:switch="${submission.status.name()}">
+    <th:block th:case="'PUBLISHED'">
+        <h1>Your post is live</h1>
+        <p class="lead">Thank you. Share it so it reaches the people who need it.</p>
+        <p><a class="btn" th:href="@{/posts/{id}(id=${submission.id})}">View your post</a></p>
+    </th:block>
+    <th:block th:case="'NEEDS_CHANGES'">
+        <h1>Almost there</h1>
+        <p class="lead">Your post needs a small fix before it can go live.</p>
+    </th:block>
+    <th:block th:case="*">
+        <h1>Thanks, a moderator will check it</h1>
+        <p class="lead">Some posts are reviewed by a person before publishing. This usually takes a day or two.</p>
+    </th:block>
+
+    <div th:if="${!submission.notes.isEmpty()}">
+        <h2>Notes from the review</h2>
+        <ul><li th:each="n : ${submission.notes}" th:text="${n}">Note</li></ul>
+    </div>
+    <p><a th:href="@{/write}">Write another post</a></p>
+</main>
+
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

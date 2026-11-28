@@ -18,6 +18,8 @@ spring:
 
 server:
   port: ${PORT:8080}
+  # Behind Render/Cloudflare: trust X-Forwarded-* so rate limits see the real client IP
+  forward-headers-strategy: framework
 
 management:
   endpoints:
@@ -26,6 +28,7 @@ management:
         include: health
 
 dgf:
+  site-url: ${SITE_URL:http://localhost:8080}
   # Required, no default: the app won't start without a moderator key
   admin-key: ${ADMIN_KEY}
   ai:

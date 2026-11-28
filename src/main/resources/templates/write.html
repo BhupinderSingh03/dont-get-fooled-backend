@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments :: head('Share what you know | Don\'t Get Fooled', 'Know how people get fooled in your field? Explain it and protect others.')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+
+<main class="wrap narrow">
+    <h1>Share what you know</h1>
+    <p class="lead">Explain a trick from your field so others don't fall for it. Don't name private people. Name companies or officials only with a source.</p>
+
+    <div class="error-box" th:if="${errors != null and !errors.isEmpty()}">
+        <p><strong>Please fix:</strong></p>
+        <ul><li th:each="e : ${errors}" th:text="${e}">Error</li></ul>
+    </div>
+
+    <form method="post" th:action="@{/write}" th:object="${form}" class="form">
+        <label>Title <span class="hint">A clear hook, e.g. "How fake KYC calls empty your account"</span>
+            <input type="text" th:field="*{title}" maxlength="200" required></label>
+
+        <label>Category
+            <select th:field="*{category}" required>
+                <option value="">Choose…</option>
+                <option th:each="c : ${categories}" th:value="${c.name()}" th:text="${c.displayName}">Category</option>
+            </select></label>
+
+        <fieldset>
+            <legend>What kind of post is this?</legend>
+            <label class="inline" th:each="l : ${labels}">
+                <input type="radio" th:field="*{claimLabel}" th:value="${l.name()}">
+                <span th:text="${l.displayName}">Label</span></label>
+        </fieldset>
+
+        <label>Language
+            <select th:field="*{language}">
+                <option value="en">English</option>
+                <option value="hi">हिन्दी (Hindi)</option>
+                <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
+            </select></label>
+
+        <label>The trick <span class="hint">What happens, step by step</span>
+            <textarea th:field="*{theTrick}" rows="6" maxlength="10000" required></textarea></label>
+
+        <label>Why it works <span class="hint">The fear, greed or loophole it uses</span>
+            <textarea th:field="*{whyItWorks}" rows="4" maxlength="5000" required></textarea></label>
+
+        <label>How to protect yourself <span class="hint">One step per line</span>
+            <textarea th:field="*{protectionSteps}" rows="4"></textarea></label>
+
+        <label>Sources <span class="hint">One link per line. Required for "Fact" posts.</span>
+            <textarea th:field="*{evidenceLinks}" rows="3"></textarea></label>
+
+        <label>Your badge <span class="hint">Optional, e.g. "Bank employee, 8 yrs"</span>
+            <input type="text" th:field="*{writerBadge}" maxlength="100"></label>
+
+        <button class="btn" type="submit">Submit for review</button>
+    </form>
+</main>
+
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

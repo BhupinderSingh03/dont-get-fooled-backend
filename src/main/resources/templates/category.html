@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments :: head(${category.displayName} + ' | Don\'t Get Fooled', 'How ordinary people get fooled in ' + ${category.displayName} + ', explained by insiders.')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+
+<main class="wrap">
+    <h1 th:text="${category.displayName}">Category</h1>
+    <p th:if="${result.items.isEmpty()}" class="muted">No posts here yet. <a th:href="@{/write}">Know how people get fooled here? Share it.</a></p>
+    <div class="grid">
+        <th:block th:each="p : ${result.items}"><article th:replace="~{fragments :: card(${p})}"></article></th:block>
+    </div>
+    <nav class="pager">
+        <a th:if="${result.page > 0}" th:href="@{/category/{slug}(slug=${category.slug},page=${result.page - 1})}">← Newer</a>
+        <a th:if="${hasNext}" th:href="@{/category/{slug}(slug=${category.slug},page=${result.page + 1})}">Older →</a>
+    </nav>
+</main>
+
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

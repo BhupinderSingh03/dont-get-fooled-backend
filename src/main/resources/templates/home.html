@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments :: head('Don\'t Get Fooled: is this message a scam?', 'Paste a suspicious SMS, WhatsApp or email and check it in seconds. Insiders explain how scams, builders, banks and systems fool ordinary Indians.')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+
+<main class="wrap">
+    <section class="hero">
+        <h1>Got a suspicious message?</h1>
+        <p class="lead">Paste it below. We'll tell you if it looks like a scam and what to do.</p>
+        <form method="post" th:action="@{/check}" class="checker">
+            <label for="message" class="sr-only">Message you received</label>
+            <textarea id="message" name="message" rows="5" maxlength="4000"
+                      placeholder="e.g. Dear customer, your KYC has expired. Your account will be blocked today. Update now: http://..."
+                      th:text="${message}"></textarea>
+            <button class="btn" type="submit">Check this message</button>
+        </form>
+        <p class="error" th:if="${checkError}" th:text="${checkError}">Error</p>
+
+        <div th:if="${result}" class="result" th:classappend="${'verdict-' + result.verdict.name()}">
+            <h2 th:switch="${result.verdict.name()}">
+                <span th:case="'LIKELY_SCAM'">Likely a scam</span>
+                <span th:case="'SUSPICIOUS'">Suspicious: be careful</span>
+                <span th:case="*">No common scam signs found</span>
+            </h2>
+            <h3>Why</h3>
+            <ul><li th:each="r : ${result.reasons}" th:text="${r}">Reason</li></ul>
+            <h3>What to do</h3>
+            <ul><li th:each="a : ${result.advice}" th:text="${a}">Advice</li></ul>
+            <div th:if="${!result.relatedPosts.isEmpty()}">
+                <h3>Read how this trick works</h3>
+                <ul><li th:each="p : ${result.relatedPosts}"><a th:href="@{/posts/{id}(id=${p.id})}" th:text="${p.title}">Post</a></li></ul>
+            </div>
+            <p class="small muted" th:text="${result.disclaimer}">Disclaimer</p>
+        </div>
+    </section>
+
+    <section>
+        <h2>Latest from insiders</h2>
+        <p th:if="${posts.isEmpty()}" class="muted">No posts yet. <a th:href="@{/write}">Be the first to share what you know.</a></p>
+        <div class="grid">
+            <th:block th:each="p : ${posts}"><article th:replace="~{fragments :: card(${p})}"></article></th:block>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

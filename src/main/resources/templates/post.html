@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${post.title} + ' | Don\'t Get Fooled'">Post</title>
+    <meta name="description" th:content="${post.summary != null ? post.summary : #strings.abbreviate(post.theTrick, 160)}">
+    <link rel="canonical" th:href="${canonicalUrl}">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Don't Get Fooled">
+    <meta property="og:title" th:content="${post.title}">
+    <meta property="og:description" th:content="${post.summary != null ? post.summary : #strings.abbreviate(post.theTrick, 160)}">
+    <meta property="og:url" th:content="${canonicalUrl}">
+    <link rel="stylesheet" th:href="@{/css/site.css}">
+</head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+
+<main class="wrap narrow">
+    <article class="post">
+        <div class="tags">
+            <a class="tag" th:href="@{/category/{slug}(slug=${post.category.slug})}" th:text="${post.category.displayName}">Category</a>
+            <span class="tag tag-label" th:text="${post.claimLabel.displayName}">Label</span>
+        </div>
+        <h1 th:text="${post.title}">Title</h1>
+        <p class="muted" th:if="${post.writerBadge}">Written by: <strong th:text="${post.writerBadge}">Badge</strong></p>
+        <p class="lead" th:if="${post.summary}" th:text="${post.summary}">Summary</p>
+
+        <h2>The trick</h2>
+        <p class="prose" th:text="${post.theTrick}">Trick</p>
+
+        <h2>Why it works</h2>
+        <p class="prose" th:text="${post.whyItWorks}">Why</p>
+
+        <th:block th:if="${!post.protectionSteps.isEmpty()}">
+            <h2>How to protect yourself</h2>
+            <ol><li th:each="s : ${post.protectionSteps}" th:text="${s}">Step</li></ol>
+        </th:block>
+
+        <th:block th:if="${!post.evidenceLinks.isEmpty()}">
+            <h2>Sources</h2>
+            <ul><li th:each="l : ${post.evidenceLinks}"><a th:href="${l}" th:text="${l}" rel="nofollow noopener" target="_blank">Link</a></li></ul>
+        </th:block>
+
+        <div class="actions">
+            <a class="btn btn-whatsapp" th:href="${whatsappUrl}" target="_blank" rel="noopener">Share on WhatsApp</a>
+            <form method="post" th:action="@{/posts/{id}/vote(id=${post.id})}">
+                <input type="hidden" name="type" value="HELPED">
+                <button class="btn btn-ghost" type="submit">This helped me (<span th:text="${post.helpedCount}">0</span>)</button>
+            </form>
+            <form method="post" th:action="@{/posts/{id}/vote(id=${post.id})}">
+                <input type="hidden" name="type" value="SEEN_TOO">
+                <button class="btn btn-ghost" type="submit">I've seen this too (<span th:text="${post.seenTooCount}">0</span>)</button>
+            </form>
+        </div>
+        <p class="small muted" th:if="${param.voted}">Thanks! Your vote helps others spot this faster.</p>
+    </article>
+</main>
+
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

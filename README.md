@@ -4,7 +4,20 @@ API for **Don't Get Fooled**, a platform where insiders explain how ordinary peo
 
 Kotlin · Spring Boot 3.5 · PostgreSQL · Flyway · Claude API (optional)
 
-## What it does
+## Website
+
+Server-rendered pages (Thymeleaf), so Google can index every post:
+
+| Page | Path |
+| --- | --- |
+| Home with the "Is this message a scam?" checker + latest posts | `/` |
+| Post page with WhatsApp share button and votes | `/posts/{id}` |
+| Category pages | `/category/{slug}` (e.g. `online-scams`, `housing`, `money`) |
+| Write a post | `/write` |
+| About and content rules | `/about` |
+| Sitemap / robots | `/sitemap.xml`, `/robots.txt` |
+
+## API
 
 | Feature | Endpoint |
 | --- | --- |
@@ -85,13 +98,13 @@ Pick a region close to India (e.g. Singapore or Mumbai if offered). The connecti
 
 ## Deploy
 
-`Dockerfile` builds a small JRE image. It runs on any container host (Cloud Run, Railway, Render, Fly.io, a VPS). Set the env vars from `.env.example`.
+Step-by-step free setup with Neon + Render: **[DEPLOY.md](DEPLOY.md)**. `render.yaml` is a ready Render Blueprint; the `Dockerfile` works on any container host.
 
 ## Not built yet (next steps)
 
 - Writer accounts with phone OTP login
 - Hindi / Punjabi translation of posts
-- Share-card PNG rendering
+- Share-card PNG rendering (WhatsApp share text link works already)
 - "I've seen this too" trend grouping
 - Postgres full-text search (currently simple keyword match)
 - Rate limiting on votes; Redis-backed limits for multiple instances

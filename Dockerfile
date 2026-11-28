@@ -12,5 +12,5 @@ RUN useradd --system --uid 1001 app
 COPY --from=build /app/build/libs/*.jar app.jar
 USER app
 EXPOSE 8080
-# Keep memory low for small free/cheap hosting plans
-ENTRYPOINT ["java", "-XX:MaxRAMPercentage=75", "-jar", "app.jar"]
+# Tuned for free plans (512 MB RAM, a fraction of a CPU): small heap, serial GC, faster start-up
+ENTRYPOINT ["java", "-XX:MaxRAMPercentage=70", "-XX:+UseSerialGC", "-XX:TieredStopAtLevel=1", "-Xss512k", "-jar", "app.jar"]

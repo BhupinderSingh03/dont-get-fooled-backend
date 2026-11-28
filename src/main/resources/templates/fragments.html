@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+
+<head th:fragment="head(title, description)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${title}">Don't Get Fooled</title>
+    <meta name="description" th:content="${description}">
+    <meta property="og:site_name" content="Don't Get Fooled">
+    <meta property="og:title" th:content="${title}">
+    <meta property="og:description" th:content="${description}">
+    <link rel="stylesheet" th:href="@{/css/site.css}">
+</head>
+
+<body>
+
+<header th:fragment="header" class="site-header">
+    <div class="wrap header-row">
+        <a class="logo" th:href="@{/}">Don't Get <span>Fooled</span></a>
+        <a class="btn btn-small" th:href="@{/write}">Share what you know</a>
+    </div>
+    <nav class="wrap cats" aria-label="Categories">
+        <a th:each="c : ${categories}" th:href="@{/category/{slug}(slug=${c.slug})}" th:text="${c.displayName}">Category</a>
+    </nav>
+</header>
+
+<footer th:fragment="footer" class="site-footer">
+    <div class="wrap">
+        <p>Insiders explain how ordinary people get fooled, so you don't.</p>
+        <p class="small">Educational content only, not legal or financial advice. Lost money to fraud? Call <strong>1930</strong> or report at
+            <a href="https://cybercrime.gov.in" rel="noopener" target="_blank">cybercrime.gov.in</a>.</p>
+        <p class="small"><a th:href="@{/about}">About &amp; content rules</a></p>
+    </div>
+</footer>
+
+<article th:fragment="card(p)" class="card">
+    <div class="tags">
+        <span class="tag" th:text="${p.category.displayName}">Category</span>
+        <span class="tag tag-label" th:text="${p.claimLabel.name()}">FACT</span>
+    </div>
+    <h3><a th:href="@{/posts/{id}(id=${p.id})}" th:text="${p.title}">Title</a></h3>
+    <p class="muted" th:text="${p.summary != null ? p.summary : #strings.abbreviate(p.theTrick, 160)}">Summary</p>
+    <p class="small muted">
+        <span th:text="${p.helpedCount} + ' helped'">0 helped</span> ·
+        <span th:text="${p.seenTooCount} + ' have seen this too'">0 seen</span>
+    </p>
+</article>
+
+</body>
+</html>

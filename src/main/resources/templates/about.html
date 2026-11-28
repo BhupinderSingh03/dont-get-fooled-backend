@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments :: head('About and content rules | Don\'t Get Fooled', 'How Don\'t Get Fooled works and the rules every post follows.')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+
+<main class="wrap narrow">
+    <h1>About Don't Get Fooled</h1>
+    <p class="lead">People who know the inside of a field explain how ordinary people get misled by scammers, companies, builders, banks and systems.</p>
+
+    <h2>Every post is labelled</h2>
+    <ul>
+        <li><strong>Fact</strong>: backed by a public source, linked in the post.</li>
+        <li><strong>Experience</strong>: something the writer saw first-hand.</li>
+        <li><strong>Opinion</strong>: the writer's analysis.</li>
+    </ul>
+
+    <h2>Content rules</h2>
+    <ul>
+        <li>Explain tricks and systems. Don't attack individuals.</li>
+        <li>No names of private people. Companies and officials only with a public source.</li>
+        <li>No personal data such as phone numbers or addresses.</li>
+        <li>Posts are checked automatically; some are reviewed by a moderator before publishing.</li>
+    </ul>
+
+    <h2>Complaints and takedown requests</h2>
+    <p>If a post is wrong or harms you, contact the grievance officer. We respond to every request.</p>
+    <!-- TODO before launch: add the grievance officer's name and contact email -->
+    <p class="muted">Grievance officer contact: to be added before launch.</p>
+
+    <p class="small muted">Content here is educational and not legal or financial advice.</p>
+</main>
+
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

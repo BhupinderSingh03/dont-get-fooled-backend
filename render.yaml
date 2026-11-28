@@ -1,0 +1,28 @@
+# Render Blueprint: Render dashboard → New → Blueprint → pick this repo.
+# Secrets marked "sync: false" are asked for once in the dashboard; they never live in git.
+services:
+  - type: web
+    name: dont-get-fooled
+    runtime: docker
+    plan: free
+    region: singapore          # closest Render region to India
+    branch: main
+    autoDeploy: true           # every push to main redeploys
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: DATABASE_URL      # Neon JDBC URL, e.g. jdbc:postgresql://ep-xxx.ap-southeast-1.aws.neon.tech/neondb?sslmode=require
+        sync: false
+      - key: DATABASE_USER
+        sync: false
+      - key: DATABASE_PASSWORD
+        sync: false
+      - key: ADMIN_KEY
+        generateValue: true    # Render creates a long random key; copy it from the dashboard
+      - key: AI_PROVIDER
+        value: rule-based      # switch to "anthropic" once ANTHROPIC_API_KEY is set
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: SITE_URL          # your public address, e.g. https://dont-get-fooled.onrender.com
+        sync: false
+      - key: CORS_ALLOWED_ORIGINS
+        value: https://dont-get-fooled.onrender.com
