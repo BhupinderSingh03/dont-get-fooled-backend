@@ -1,6 +1,8 @@
 package com.dontgetfooled.admin
 
 import com.dontgetfooled.config.DgfProperties
+import com.dontgetfooled.stats.PageViewInterceptor
+import com.dontgetfooled.stats.PageViewService
 import com.dontgetfooled.post.AdminPostResponse
 import com.dontgetfooled.post.PageResponse
 import com.dontgetfooled.post.PostService
@@ -54,10 +56,15 @@ class AdminKeyInterceptor(private val adminKey: String) : HandlerInterceptor {
 }
 
 @Configuration
-class WebConfig(private val props: DgfProperties) : WebMvcConfigurer {
+class WebConfig(
+    private val props: DgfProperties,
+    private val pageViews: PageViewService,
+) : WebMvcConfigurer {
 
     override fun addInterceptors(registry: InterceptorRegistry) {
         registry.addInterceptor(AdminKeyInterceptor(props.adminKey)).addPathPatterns("/api/admin/**")
+        registry.addInterceptor(PageViewInterceptor(pageViews))
+            .addPathPatterns("/", "/posts/*", "/category/*", "/about", "/write")
     }
 
     override fun addCorsMappings(registry: CorsRegistry) {

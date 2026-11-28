@@ -14,7 +14,17 @@ data class DgfProperties(
     /** Content of Google Search Console's verification meta tag, if set. */
     val googleSiteVerification: String = "",
     val notify: Notify = Notify(),
+    val stats: Stats = Stats(),
 ) {
+    data class Stats(
+        /** Days are counted in this time zone (your readers are in India). */
+        val timezone: String = "Asia/Kolkata",
+        /** The daily Telegram summary is sent at this local time... */
+        val summaryAt: String = "09:00",
+        /** ...in this time zone. */
+        val summaryTimezone: String = "Europe/Berlin",
+    )
+
     data class Notify(val telegram: Telegram = Telegram())
 
     data class Telegram(val botToken: String = "", val chatId: String = "")

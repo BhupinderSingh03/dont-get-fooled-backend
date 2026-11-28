@@ -5,6 +5,9 @@ import com.dontgetfooled.common.NotFoundException
 import com.dontgetfooled.common.RateLimiter
 import com.dontgetfooled.config.DgfProperties
 import com.dontgetfooled.post.PostService
+import com.dontgetfooled.stats.StatsRepository
+import com.dontgetfooled.stats.zone
+import java.time.LocalDate
 import jakarta.servlet.http.HttpServletRequest
 import jakarta.servlet.http.HttpSession
 import org.springframework.stereotype.Controller
@@ -30,6 +33,7 @@ import java.util.UUID
 class AdminWebController(
     private val postService: PostService,
     private val commentService: CommentService,
+    private val stats: StatsRepository,
     private val props: DgfProperties,
 ) {
     private val loginLimiter = RateLimiter(limitPerMinute = 5)
@@ -68,6 +72,14 @@ class AdminWebController(
         val session = loggedIn(request) ?: return "redirect:/admin/login"
         model.addAttribute("result", postService.reviewQueue(page.coerceAtLeast(0), 20))
         model.addAttribute("recentComments", commentService.recent(30))
+        val today = LocalDate.now(props.stats.zone())
+        model.addAttribute("statsDays", stats.days(today.minusDays(6), today))
+        val top = stats.topPaths(today.minusDays(6), today, "/posts/", 10)
+        val titles = stats.titles(top.mapNotNull { runCatching { UUID.fromString(it.path.removePrefix("/posts/")) }.getOrNull() })
+        model.addAttribute("topPosts", top.map { p ->
+            val id = runCatching { UUID.fromString(p.path.removePrefix("/posts/")) }.getOrNull()
+            mapOf("path" to p.path, "title" to (id?.let { titles[it] } ?: p.path), "views" to p.views)
+        })
         model.addAttribute("csrf", session.getAttribute(CSRF))
         return "admin/queue"
     }

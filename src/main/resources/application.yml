@@ -41,6 +41,10 @@ management:
 dgf:
   site-url: ${SITE_URL:http://localhost:8080}
   google-site-verification: ${GOOGLE_SITE_VERIFICATION:}
+  stats:
+    timezone: ${STATS_TIMEZONE:Asia/Kolkata}
+    summary-at: ${DAILY_SUMMARY_AT:09:00}
+    summary-timezone: ${DAILY_SUMMARY_TIMEZONE:Europe/Berlin}
   notify:
     telegram:
       bot-token: ${TELEGRAM_BOT_TOKEN:}

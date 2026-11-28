@@ -18,6 +18,25 @@
 </header>
 
 <main class="wrap narrow">
+    <section class="stats">
+        <h1>Visitors, last 7 days</h1>
+        <table class="stats-table">
+            <thead><tr><th>Day (India time)</th><th>Page views</th><th>Visitors</th></tr></thead>
+            <tbody>
+            <tr th:each="d : ${statsDays}">
+                <td th:text="${#temporals.format(d.day, 'EEE d MMM')}">day</td>
+                <td th:text="${d.views}">0</td>
+                <td th:text="${d.visitors}">0</td>
+            </tr>
+            </tbody>
+        </table>
+        <th:block th:if="${!topPosts.isEmpty()}">
+            <h3>Most read posts (7 days)</h3>
+            <ol><li th:each="t : ${topPosts}"><a th:href="${t.path}" th:text="${t.title}">title</a> <span class="muted" th:text="'(' + ${t.views} + ')'">(0)</span></li></ol>
+        </th:block>
+        <p class="small muted">Counts real browsers only (no bots, no link previews, not you while logged in). No IP addresses or cookies are stored.</p>
+    </section>
+
     <h1>Review queue <span class="muted" th:text="'(' + ${result.totalItems} + ')'">(0)</span></h1>
     <p class="flash" th:if="${message}" th:text="${message}">Done</p>
     <p th:if="${result.items.isEmpty()}" class="muted">Nothing waiting for review.</p>
