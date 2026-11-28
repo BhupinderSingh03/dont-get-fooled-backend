@@ -59,7 +59,8 @@ class RuleBasedAiClient : AiClient {
         return PostReviewResult(
             decision = decision,
             notes = notes,
-            summary = input.theTrick.take(200),
+            // No AI summary: pages fall back to a cleanly shortened version of the trick
+            summary = null,
             cardPoints = input.protectionSteps.take(5),
         )
     }
