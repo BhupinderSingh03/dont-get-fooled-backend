@@ -24,5 +24,9 @@ services:
         sync: false
       - key: SITE_URL          # your public address, e.g. https://dont-get-fooled.onrender.com
         sync: false
+      - key: GRIEVANCE_OFFICER_NAME
+        sync: false
+      - key: GRIEVANCE_OFFICER_EMAIL
+        sync: false
       - key: CORS_ALLOWED_ORIGINS
         value: https://dont-get-fooled.onrender.com

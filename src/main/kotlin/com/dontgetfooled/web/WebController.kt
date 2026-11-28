@@ -198,4 +198,7 @@ class WebModelAdvice(private val props: DgfProperties) {
 
     @ModelAttribute("siteUrl")
     fun siteUrl() = props.siteUrl
+
+    @ModelAttribute("grievance")
+    fun grievance() = props.grievance
 }

@@ -29,6 +29,9 @@ management:
 
 dgf:
   site-url: ${SITE_URL:http://localhost:8080}
+  grievance:
+    name: ${GRIEVANCE_OFFICER_NAME:}
+    email: ${GRIEVANCE_OFFICER_EMAIL:}
   # Required, no default: the app won't start without a moderator key
   admin-key: ${ADMIN_KEY}
   ai:

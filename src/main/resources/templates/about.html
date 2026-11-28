@@ -25,8 +25,11 @@
 
     <h2>Complaints and takedown requests</h2>
     <p>If a post is wrong or harms you, contact the grievance officer. We respond to every request.</p>
-    <!-- TODO before launch: add the grievance officer's name and contact email -->
-    <p class="muted">Grievance officer contact: to be added before launch.</p>
+    <th:block th:if="${!#strings.isEmpty(grievance.name) and !#strings.isEmpty(grievance.email)}">
+        <p>Grievance officer: <strong th:text="${grievance.name}">Name</strong><br>
+            Email: <a th:href="'mailto:' + ${grievance.email}" th:text="${grievance.email}">email</a></p>
+    </th:block>
+    <p class="muted" th:if="${#strings.isEmpty(grievance.name) or #strings.isEmpty(grievance.email)}">Grievance officer contact: to be added before launch.</p>
 
     <p class="small muted">Content here is educational and not legal or financial advice.</p>
 </main>

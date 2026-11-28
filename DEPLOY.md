@@ -49,7 +49,7 @@ Haiku is the default model to keep costs low. Without a key, the keyword-based c
 
 ## 4. Before public launch
 
-- [ ] Add the grievance officer's name and email on `/about` (`templates/about.html`)
+- [ ] Set `GRIEVANCE_OFFICER_NAME` and `GRIEVANCE_OFFICER_EMAIL` in Render → Environment (shown on `/about`)
 - [ ] Buy a domain and point it at Render (Settings → Custom Domains), then update `SITE_URL` and `CORS_ALLOWED_ORIGINS`
 - [ ] Submit `https://your-domain/sitemap.xml` in Google Search Console
 - [ ] Write the first 30 posts

@@ -83,6 +83,14 @@ class WebPagesTest {
     }
 
     @Test
+    fun `about page shows a placeholder until the grievance officer is configured`() {
+        mvc.get("/about").andExpect {
+            status { isOk() }
+            content { string(containsString("to be added before launch")) }
+        }
+    }
+
+    @Test
     fun `unknown pages return 404`() {
         mvc.get("/posts/not-a-uuid").andExpect { status { isNotFound() } }
         mvc.get("/category/nope").andExpect { status { isNotFound() } }

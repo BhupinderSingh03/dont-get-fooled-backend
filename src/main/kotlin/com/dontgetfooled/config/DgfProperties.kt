@@ -10,7 +10,11 @@ data class DgfProperties(
     val ai: Ai,
     val scamCheck: ScamCheck,
     val cors: Cors,
+    val grievance: Grievance = Grievance(),
 ) {
+    /** Grievance officer shown on /about (India's IT Rules expect platforms to publish one). */
+    data class Grievance(val name: String = "", val email: String = "")
+
     data class Ai(
         val provider: String,
         val anthropic: Anthropic,
