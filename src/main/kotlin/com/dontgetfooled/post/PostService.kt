@@ -65,7 +65,8 @@ class PostService(
         post.hasImage = image != null
         // Post and image are saved together: never a post pointing at a missing image
         transactions.executeWithoutResult {
-            repository.save(post)
+            // Flush so the post row exists before the image row that references it
+            repository.saveAndFlush(post)
             if (image != null) imageRepository.save(post.id, image)
         }
         return SubmissionResponse(post.id, post.status, notes)
