@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org" lang="en">
-<head th:replace="~{fragments :: head('Don\'t Get Fooled: is this message a scam?', 'Paste a suspicious SMS, WhatsApp or email and check it in seconds. Insiders explain how scams, builders, banks and systems fool ordinary Indians.')}"></head>
+<head th:replace="~{fragments :: head(${scamCheckEnabled} ? 'Don\'t Get Fooled: is this message a scam?' : 'Don\'t Get Fooled: how ordinary people get fooled, explained', 'Insiders explain how scams, builders, banks and government systems fool ordinary Indians, with sources and steps to protect yourself.')}"></head>
 <body>
 <header th:replace="~{fragments :: header}"></header>
 
