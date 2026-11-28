@@ -1,0 +1,42 @@
+spring:
+  application:
+    name: dont-get-fooled
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/dontgetfooled}
+    username: ${DATABASE_USER:dgf}
+    password: ${DATABASE_PASSWORD:dgf}
+    hikari:
+      # Small pool: free Postgres tiers allow few connections
+      maximum-pool-size: 5
+  jpa:
+    open-in-view: false
+    hibernate:
+      # Flyway owns the schema (src/main/resources/db/migration); Hibernate never changes it
+      ddl-auto: none
+  flyway:
+    enabled: true
+
+server:
+  port: ${PORT:8080}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+dgf:
+  # Required, no default: the app won't start without a moderator key
+  admin-key: ${ADMIN_KEY}
+  ai:
+    # "anthropic" uses the Claude API; "rule-based" needs no key (local dev, tests)
+    provider: ${AI_PROVIDER:rule-based}
+    anthropic:
+      api-key: ${ANTHROPIC_API_KEY:}
+      model: ${ANTHROPIC_MODEL:claude-haiku-5-5}
+      base-url: https://api.anthropic.com
+  scam-check:
+    # Max checks per IP per minute
+    rate-limit-per-minute: ${SCAM_CHECK_RATE_LIMIT:10}
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:3000}

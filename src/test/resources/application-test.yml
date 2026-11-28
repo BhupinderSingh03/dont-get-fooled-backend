@@ -1,0 +1,14 @@
+spring:
+  datasource:
+    # Testcontainers starts a throwaway Postgres 16 in Docker for the test run
+    url: jdbc:tc:postgresql:16-alpine:///dontgetfooled
+    driver-class-name: org.testcontainers.jdbc.ContainerDatabaseDriver
+    username: test
+    password: test
+
+dgf:
+  admin-key: test-admin-key
+  ai:
+    provider: rule-based
+  scam-check:
+    rate-limit-per-minute: 3

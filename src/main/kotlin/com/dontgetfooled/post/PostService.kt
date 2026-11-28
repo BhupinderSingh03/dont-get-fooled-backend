@@ -1,0 +1,141 @@
+package com.dontgetfooled.post
+
+import com.dontgetfooled.ai.AiClient
+import com.dontgetfooled.ai.PostReviewInput
+import com.dontgetfooled.ai.PostReviewResult
+import com.dontgetfooled.ai.ReviewDecision
+import com.dontgetfooled.common.NotFoundException
+import org.springframework.data.domain.Page
+import org.springframework.data.domain.PageRequest
+import org.springframework.data.domain.Sort
+import org.springframework.stereotype.Service
+import org.springframework.transaction.annotation.Transactional
+import java.util.UUID
+
+@Service
+class PostService(
+    private val repository: PostRepository,
+    private val aiClient: AiClient,
+) {
+
+    /**
+     * Saves a submitted post after the AI check. The AI's decision can only be made
+     * stricter by the platform's own fixed rules, never looser.
+     * Not wrapped in a transaction: the AI call can take seconds and must not hold a DB connection.
+     */
+    fun submit(request: CreatePostRequest): SubmissionResponse {
+        val post = Post(
+            title = request.title.trim(),
+            category = request.category,
+            claimLabel = request.claimLabel,
+            language = request.language,
+            theTrick = request.theTrick.trim(),
+            whyItWorks = request.whyItWorks.trim(),
+            protectionSteps = request.protectionSteps.map { it.trim() }.toMutableList(),
+            evidenceLinks = request.evidenceLinks.map { it.trim() }.toMutableList(),
+            writerBadge = request.writerBadge?.trim()?.ifBlank { null },
+        )
+
+        val aiResult = aiClient.reviewPost(
+            PostReviewInput(
+                title = post.title,
+                category = post.category,
+                claimLabel = post.claimLabel,
+                theTrick = post.theTrick,
+                whyItWorks = post.whyItWorks,
+                protectionSteps = post.protectionSteps,
+                evidenceLinks = post.evidenceLinks,
+            ),
+        )
+        val (decision, notes) = applyPlatformRules(post, aiResult)
+
+        post.reviewNotes = notes.joinToString("\n").ifBlank { null }
+        post.summary = aiResult.summary
+        post.cardPoints = aiResult.cardPoints.take(5).toMutableList()
+        when (decision) {
+            ReviewDecision.PUBLISH -> post.publish()
+            ReviewDecision.NEEDS_CHANGES -> post.status = PostStatus.NEEDS_CHANGES
+            ReviewDecision.HUMAN_REVIEW -> post.status = PostStatus.PENDING_REVIEW
+        }
+        repository.save(post)
+        return SubmissionResponse(post.id, post.status, notes)
+    }
+
+    private fun applyPlatformRules(post: Post, ai: PostReviewResult): Pair<ReviewDecision, List<String>> {
+        var decision = ai.decision
+        val notes = ai.notes.toMutableList()
+        if (post.claimLabel == ClaimLabel.FACT && post.evidenceLinks.isEmpty()) {
+            decision = decision.strictest(ReviewDecision.NEEDS_CHANGES)
+            notes += "Posts labelled FACT need at least one source link. Add a source or relabel as OPINION or EXPERIENCE."
+        }
+        if (post.category == Category.GOVERNMENT) {
+            // Highest-risk category: a person always checks it before it goes live
+            decision = decision.strictest(ReviewDecision.HUMAN_REVIEW)
+            notes += "Government posts are checked by a moderator before publishing."
+        }
+        return decision to notes.distinct()
+    }
+
+    @Transactional(readOnly = true)
+    fun getPublished(id: UUID): PostResponse =
+        repository.findById(id)
+            .filter { it.status == PostStatus.PUBLISHED }
+            .map { it.toResponse() }
+            .orElseThrow { NotFoundException("Post $id not found") }
+
+    @Transactional(readOnly = true)
+    fun listPublished(category: Category?, page: Int, size: Int): PageResponse<PostResponse> {
+        val pageable = PageRequest.of(page, size, Sort.by(Sort.Direction.DESC, "publishedAt"))
+        val result = if (category == null) {
+            repository.findByStatus(PostStatus.PUBLISHED, pageable)
+        } else {
+            repository.findByStatusAndCategory(PostStatus.PUBLISHED, category, pageable)
+        }
+        return result.toPageResponse { it.toResponse() }
+    }
+
+    @Transactional(readOnly = true)
+    fun search(term: String, limit: Int): List<PostResponse> =
+        repository.searchPublished(term.trim(), PageRequest.of(0, limit, Sort.by(Sort.Direction.DESC, "helpedCount")))
+            .content.map { it.toResponse() }
+
+    @Transactional
+    fun vote(id: UUID, type: VoteType) {
+        val updated = when (type) {
+            VoteType.HELPED -> repository.incrementHelped(id)
+            VoteType.SEEN_TOO -> repository.incrementSeenToo(id)
+        }
+        if (updated == 0) throw NotFoundException("Post $id not found")
+    }
+
+    // --- moderation ---
+
+    @Transactional(readOnly = true)
+    fun reviewQueue(page: Int, size: Int): PageResponse<AdminPostResponse> =
+        repository.findByStatus(
+            PostStatus.PENDING_REVIEW,
+            PageRequest.of(page, size, Sort.by(Sort.Direction.ASC, "createdAt")),
+        ).toPageResponse { it.toAdminResponse() }
+
+    @Transactional
+    fun approve(id: UUID): AdminPostResponse {
+        val post = findAny(id)
+        post.publish()
+        return post.toAdminResponse()
+    }
+
+    @Transactional
+    fun reject(id: UUID, reason: String?): AdminPostResponse {
+        val post = findAny(id)
+        post.status = PostStatus.REJECTED
+        post.publishedAt = null
+        if (!reason.isNullOrBlank()) post.reviewNotes = listOfNotNull(post.reviewNotes, "Rejected: $reason").joinToString("\n")
+        return post.toAdminResponse()
+    }
+
+    private fun findAny(id: UUID): Post =
+        repository.findById(id).orElseThrow { NotFoundException("Post $id not found") }
+
+    private fun <T, R> Page<T>.toPageResponse(map: (T) -> R) =
+        PageResponse(content.map(map), number, size, totalElements)
+}
