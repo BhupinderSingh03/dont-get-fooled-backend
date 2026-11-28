@@ -13,7 +13,12 @@ data class DgfProperties(
     val grievance: Grievance = Grievance(),
     /** Content of Google Search Console's verification meta tag, if set. */
     val googleSiteVerification: String = "",
+    val notify: Notify = Notify(),
 ) {
+    data class Notify(val telegram: Telegram = Telegram())
+
+    data class Telegram(val botToken: String = "", val chatId: String = "")
+
     /** Grievance officer shown on /about (India's IT Rules expect platforms to publish one). */
     data class Grievance(val name: String = "", val email: String = "")
 

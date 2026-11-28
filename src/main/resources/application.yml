@@ -41,6 +41,10 @@ management:
 dgf:
   site-url: ${SITE_URL:http://localhost:8080}
   google-site-verification: ${GOOGLE_SITE_VERIFICATION:}
+  notify:
+    telegram:
+      bot-token: ${TELEGRAM_BOT_TOKEN:}
+      chat-id: ${TELEGRAM_CHAT_ID:}
   grievance:
     name: ${GRIEVANCE_OFFICER_NAME:}
     email: ${GRIEVANCE_OFFICER_EMAIL:}

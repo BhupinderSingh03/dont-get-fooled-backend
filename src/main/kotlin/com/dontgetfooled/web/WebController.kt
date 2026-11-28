@@ -1,5 +1,7 @@
 package com.dontgetfooled.web
 
+import com.dontgetfooled.comment.CommentService
+import com.dontgetfooled.comment.InvalidCommentException
 import com.dontgetfooled.common.NotFoundException
 import com.dontgetfooled.common.RateLimiter
 import com.dontgetfooled.config.DgfProperties
@@ -27,6 +29,7 @@ import org.springframework.web.bind.annotation.RequestParam
 import org.springframework.web.bind.annotation.ResponseBody
 import org.springframework.web.multipart.MultipartFile
 import org.springframework.web.server.ResponseStatusException
+import org.springframework.web.servlet.mvc.support.RedirectAttributes
 import java.net.URLEncoder
 import java.nio.charset.StandardCharsets
 import java.util.UUID
@@ -40,8 +43,10 @@ class WebController(
     private val validator: Validator,
     private val props: DgfProperties,
     private val imageProcessor: ImageProcessor,
+    private val commentService: CommentService,
 ) {
     private val voteLimiter = RateLimiter(limitPerMinute = 30)
+    private val commentLimiter = RateLimiter(limitPerMinute = 5)
 
     @GetMapping("/")
     fun home(model: Model): String {
@@ -70,6 +75,7 @@ class WebController(
         model.addAttribute("post", post)
         model.addAttribute("canonicalUrl", url)
         model.addAttribute("ogImage", post.imageUrl?.let { props.siteUrl + it })
+        model.addAttribute("comments", commentService.forPost(post.id))
         model.addAttribute("whatsappUrl", whatsappLink(post, url))
         return "post"
     }
@@ -81,6 +87,35 @@ class WebController(
             ?: throw ResponseStatusException(HttpStatus.BAD_REQUEST)
         if (voteLimiter.tryAcquire(http.remoteAddr)) postService.vote(post.id, voteType)
         return "redirect:/posts/${post.id}?voted=1"
+    }
+
+    @PostMapping("/posts/{id}/comments")
+    fun comment(
+        @PathVariable id: String,
+        @RequestParam(defaultValue = "") name: String,
+        @RequestParam(defaultValue = "") body: String,
+        // Honeypot: hidden from people, often filled in by spam bots
+        @RequestParam(defaultValue = "") website: String,
+        http: HttpServletRequest,
+        redirect: RedirectAttributes,
+    ): String {
+        val post = findPost(id)
+        val back = "redirect:/posts/${post.id}#comments"
+        if (website.isNotEmpty()) return back
+        if (!commentLimiter.tryAcquire(http.remoteAddr)) {
+            redirect.addFlashAttribute("commentError", "You're commenting too fast. Please wait a minute.")
+            redirect.addFlashAttribute("commentDraft", body)
+            return back
+        }
+        try {
+            commentService.add(post.id, name, body)
+            redirect.addFlashAttribute("commentPosted", true)
+        } catch (e: InvalidCommentException) {
+            redirect.addFlashAttribute("commentError", e.message)
+            redirect.addFlashAttribute("commentDraft", body)
+            redirect.addFlashAttribute("commentName", name)
+        }
+        return back
     }
 
     @GetMapping("/category/{slug}")

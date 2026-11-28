@@ -26,6 +26,10 @@ services:
         sync: false
       - key: GOOGLE_SITE_VERIFICATION   # from Search Console's "HTML tag" option (only the content="..." value)
         sync: false
+      - key: TELEGRAM_BOT_TOKEN          # from @BotFather; notifications for votes and comments
+        sync: false
+      - key: TELEGRAM_CHAT_ID
+        sync: false
       - key: GRIEVANCE_OFFICER_NAME
         sync: false
       - key: GRIEVANCE_OFFICER_EMAIL

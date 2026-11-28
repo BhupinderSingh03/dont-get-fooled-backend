@@ -1,5 +1,6 @@
 package com.dontgetfooled.web
 
+import com.dontgetfooled.comment.CommentService
 import com.dontgetfooled.common.NotFoundException
 import com.dontgetfooled.common.RateLimiter
 import com.dontgetfooled.config.DgfProperties
@@ -28,6 +29,7 @@ import java.util.UUID
 @RequestMapping("/admin")
 class AdminWebController(
     private val postService: PostService,
+    private val commentService: CommentService,
     private val props: DgfProperties,
 ) {
     private val loginLimiter = RateLimiter(limitPerMinute = 5)
@@ -65,6 +67,7 @@ class AdminWebController(
     fun queue(@RequestParam(defaultValue = "0") page: Int, request: HttpServletRequest, model: Model): String {
         val session = loggedIn(request) ?: return "redirect:/admin/login"
         model.addAttribute("result", postService.reviewQueue(page.coerceAtLeast(0), 20))
+        model.addAttribute("recentComments", commentService.recent(30))
         model.addAttribute("csrf", session.getAttribute(CSRF))
         return "admin/queue"
     }
@@ -98,6 +101,19 @@ class AdminWebController(
             "Rejected: \"${post.post.title}\""
         }
         return "redirect:/admin"
+    }
+
+    @PostMapping("/comments/{id}/delete")
+    fun deleteComment(
+        @PathVariable id: UUID,
+        @RequestParam(defaultValue = "") csrf: String,
+        request: HttpServletRequest,
+        redirect: RedirectAttributes,
+    ): String {
+        if (!validAction(request, csrf)) return "redirect:/admin/login"
+        commentService.delete(id)
+        redirect.addFlashAttribute("message", "Comment deleted.")
+        return "redirect:/admin#comments"
     }
 
     private fun act(redirect: RedirectAttributes, action: () -> String) {

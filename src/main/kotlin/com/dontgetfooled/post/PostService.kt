@@ -7,6 +7,8 @@ import com.dontgetfooled.ai.ReviewDecision
 import com.dontgetfooled.common.NotFoundException
 import com.dontgetfooled.image.PostImageRepository
 import com.dontgetfooled.image.ProcessedImage
+import com.dontgetfooled.notify.NotificationService
+import com.dontgetfooled.config.DgfProperties
 import org.springframework.data.domain.Page
 import org.springframework.data.domain.PageRequest
 import org.springframework.data.domain.Sort
@@ -21,6 +23,8 @@ class PostService(
     private val imageRepository: PostImageRepository,
     private val aiClient: AiClient,
     private val transactions: TransactionTemplate,
+    private val notifications: NotificationService,
+    private val props: DgfProperties,
 ) {
 
     /**
@@ -130,6 +134,12 @@ class PostService(
             VoteType.SEEN_TOO -> repository.incrementSeenToo(id)
         }
         if (updated == 0) throw NotFoundException("Post $id not found")
+        val post = repository.findById(id).orElse(null) ?: return
+        val what = when (type) {
+            VoteType.HELPED -> "👍 Someone found this helpful (${post.helpedCount} total)"
+            VoteType.SEEN_TOO -> "👀 Someone has seen this too (${post.seenTooCount} total)"
+        }
+        notifications.notify("$what\n\"${post.title}\"\n${props.siteUrl}/posts/$id")
     }
 
     // --- moderation ---

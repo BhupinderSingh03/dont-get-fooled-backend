@@ -47,7 +47,18 @@ The app creates its tables itself on first start (Flyway migrations).
 
 Haiku is the default model to keep costs low. Without a key, the keyword-based checker keeps working.
 
-## 4. Before public launch
+## 4. Telegram notifications (votes and comments)
+
+Get a phone notification whenever someone clicks "This helped me", "I've seen this too", or posts a comment.
+
+1. In Telegram, open **@BotFather**, send `/newbot`, pick a name (e.g. *Don't Get Fooled Alerts*) and a username ending in `bot`. BotFather replies with a **token** like `123456789:AAH...`.
+2. Open your new bot in Telegram and send it any message (e.g. "hi"). Bots can only message you after you write to them first.
+3. In a browser, open `https://api.telegram.org/bot<YOUR_TOKEN>/getUpdates` (put your token in place of `<YOUR_TOKEN>`). Find `"chat":{"id":123456789` and copy that number.
+4. In Render → Environment, set `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`, then save.
+
+Keep the token private: anyone with it can send messages as your bot.
+
+## 5. Before public launch
 
 - [ ] Set `GRIEVANCE_OFFICER_NAME` and `GRIEVANCE_OFFICER_EMAIL` in Render → Environment (shown on `/about`)
 - [ ] Buy a domain and point it at Render (Settings → Custom Domains), then update `SITE_URL` and `CORS_ALLOWED_ORIGINS`

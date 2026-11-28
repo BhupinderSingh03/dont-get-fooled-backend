@@ -67,6 +67,22 @@
         <a th:if="${result.page > 0}" th:href="@{/admin(page=${result.page - 1})}">← Previous</a>
         <a th:if="${(result.page + 1) * result.size < result.totalItems}" th:href="@{/admin(page=${result.page + 1})}">Next →</a>
     </nav>
+
+    <section id="comments">
+        <h1>Recent comments</h1>
+        <p th:if="${recentComments.isEmpty()}" class="muted">No comments yet.</p>
+        <div class="review" th:each="c : ${recentComments}">
+            <p class="comment-meta"><strong th:text="${c.authorName}">Name</strong>
+                <span class="muted" th:text="' on '">on</span>
+                <a th:href="@{/posts/{id}(id=${c.postId})} + '#comments'" th:text="${c.postTitle}">post</a>
+                <span class="muted" th:text="' · ' + ${#strings.substring(c.createdAt.toString(), 0, 16).replace('T', ' ')} + ' UTC'">date</span></p>
+            <p class="prose" th:text="${c.body}">Body</p>
+            <form method="post" th:action="@{/admin/comments/{id}/delete(id=${c.id})}">
+                <input type="hidden" name="csrf" th:value="${csrf}">
+                <button class="btn btn-ghost btn-small" type="submit">Delete comment</button>
+            </form>
+        </div>
+    </section>
 </main>
 </body>
 </html>

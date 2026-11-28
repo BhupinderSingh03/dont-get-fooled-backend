@@ -59,6 +59,27 @@
         </div>
         <p class="small muted" th:if="${param.voted}">Thanks! Your vote helps others spot this faster.</p>
     </article>
+
+    <section id="comments" class="comments">
+        <h2 th:text="${comments.isEmpty()} ? 'Comments' : 'Comments (' + ${comments.size()} + ')'">Comments</h2>
+        <p class="muted" th:if="${comments.isEmpty()}">No comments yet. Seen this trick? Tell others what happened.</p>
+        <div class="comment" th:each="c : ${comments}">
+            <p class="comment-meta"><strong th:text="${c.authorName}">Name</strong>
+                <span class="muted" th:text="' · ' + ${#strings.substring(c.createdAt.toString(), 0, 10)}">date</span></p>
+            <p class="prose" th:text="${c.body}">Body</p>
+        </div>
+
+        <p class="flash" th:if="${commentPosted}">Thanks! Your comment is posted.</p>
+        <p class="error" th:if="${commentError}" th:text="${commentError}">Error</p>
+        <form method="post" th:action="@{/posts/{id}/comments(id=${post.id})}" class="form comment-form">
+            <label>Your name <span class="hint">Optional</span>
+                <input type="text" name="name" maxlength="60" th:value="${commentName}"></label>
+            <label>Comment <span class="hint">No links. Don't share phone numbers, account details or names of private people.</span>
+                <textarea name="body" rows="4" maxlength="1000" required th:text="${commentDraft}"></textarea></label>
+            <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+            <button class="btn" type="submit">Post comment</button>
+        </form>
+    </section>
 </main>
 
 <footer th:replace="~{fragments :: footer}"></footer>
