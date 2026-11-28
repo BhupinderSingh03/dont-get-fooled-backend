@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Moderator login | Don't Get Fooled</title>
+    <link rel="stylesheet" th:href="@{/css/site.css}">
+</head>
+<body>
+<main class="wrap narrow">
+    <h1>Moderator login</h1>
+    <p class="muted">Enter the ADMIN_KEY from your Render environment settings.</p>
+    <p class="error" th:if="${error}" th:text="${error}">Error</p>
+    <form method="post" th:action="@{/admin/login}" class="form">
+        <label>Admin key
+            <input type="password" name="key" autocomplete="current-password" required autofocus></label>
+        <button class="btn" type="submit">Log in</button>
+    </form>
+</main>
+</body>
+</html>

@@ -20,6 +20,13 @@ server:
   port: ${PORT:8080}
   # Behind Render/Cloudflare: trust X-Forwarded-* so rate limits see the real client IP
   forward-headers-strategy: framework
+  servlet:
+    session:
+      timeout: 60m
+      cookie:
+        http-only: true
+        same-site: strict
+        secure: ${SESSION_COOKIE_SECURE:true}
 
 management:
   endpoints:

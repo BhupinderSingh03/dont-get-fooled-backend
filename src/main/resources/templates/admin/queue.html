@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Review queue | Don't Get Fooled</title>
+    <link rel="stylesheet" th:href="@{/css/site.css}">
+</head>
+<body>
+<header class="site-header">
+    <div class="wrap header-row">
+        <a class="logo" th:href="@{/}">Don't Get <span>Fooled</span></a>
+        <form method="post" th:action="@{/admin/logout}">
+            <button class="btn btn-ghost btn-small" type="submit">Log out</button>
+        </form>
+    </div>
+</header>
+
+<main class="wrap narrow">
+    <h1>Review queue <span class="muted" th:text="'(' + ${result.totalItems} + ')'">(0)</span></h1>
+    <p class="flash" th:if="${message}" th:text="${message}">Done</p>
+    <p th:if="${result.items.isEmpty()}" class="muted">Nothing waiting for review.</p>
+
+    <article class="review" th:each="item : ${result.items}" th:with="p=${item.post}">
+        <div class="tags">
+            <span class="tag" th:text="${p.category.displayName}">Category</span>
+            <span class="tag tag-label" th:text="${p.claimLabel.displayName}">Label</span>
+            <span class="tag" th:text="${#strings.substring(item.createdAt.toString(), 0, 16).replace('T', ' ')} + ' UTC'">date</span>
+        </div>
+        <h2 th:text="${p.title}">Title</h2>
+        <p class="muted" th:if="${p.writerBadge}" th:text="'By: ' + ${p.writerBadge}">Badge</p>
+
+        <div class="notes" th:if="${item.reviewNotes}">
+            <strong>Why it's in the queue:</strong>
+            <p class="prose" th:text="${item.reviewNotes}">Notes</p>
+        </div>
+
+        <h3>The trick</h3>
+        <p class="prose" th:text="${p.theTrick}">Trick</p>
+        <h3>Why it works</h3>
+        <p class="prose" th:text="${p.whyItWorks}">Why</p>
+        <th:block th:if="${!p.protectionSteps.isEmpty()}">
+            <h3>How to protect yourself</h3>
+            <ol><li th:each="s : ${p.protectionSteps}" th:text="${s}">Step</li></ol>
+        </th:block>
+        <th:block th:if="${!p.evidenceLinks.isEmpty()}">
+            <h3>Sources</h3>
+            <ul><li th:each="l : ${p.evidenceLinks}"><a th:href="${l}" th:text="${l}" rel="nofollow noopener noreferrer" target="_blank">link</a></li></ul>
+        </th:block>
+
+        <div class="review-actions">
+            <form method="post" th:action="@{/admin/posts/{id}/approve(id=${p.id})}">
+                <input type="hidden" name="csrf" th:value="${csrf}">
+                <button class="btn" type="submit">Approve &amp; publish</button>
+            </form>
+            <form method="post" th:action="@{/admin/posts/{id}/reject(id=${p.id})}" class="reject-form">
+                <input type="hidden" name="csrf" th:value="${csrf}">
+                <input type="text" name="reason" maxlength="500" placeholder="Reason for rejecting (optional)">
+                <button class="btn btn-ghost" type="submit">Reject</button>
+            </form>
+        </div>
+    </article>
+
+    <nav class="pager">
+        <a th:if="${result.page > 0}" th:href="@{/admin(page=${result.page - 1})}">← Previous</a>
+        <a th:if="${(result.page + 1) * result.size < result.totalItems}" th:href="@{/admin(page=${result.page + 1})}">Next →</a>
+    </nav>
+</main>
+</body>
+</html>

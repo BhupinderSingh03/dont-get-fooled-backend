@@ -142,7 +142,7 @@ class WebController(
 
     @GetMapping("/robots.txt", produces = ["text/plain"])
     @ResponseBody
-    fun robots() = "User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: ${props.siteUrl}/sitemap.xml\n"
+    fun robots() = "User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /admin\nSitemap: ${props.siteUrl}/sitemap.xml\n"
 
     private fun findPost(id: String): PostResponse {
         val uuid = runCatching { UUID.fromString(id) }.getOrNull() ?: throw ResponseStatusException(HttpStatus.NOT_FOUND)

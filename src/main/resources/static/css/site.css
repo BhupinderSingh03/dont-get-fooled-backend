@@ -107,3 +107,14 @@ textarea, input[type=text], select {
     body { font-size: 16px; }
     h1 { font-size: 1.55rem; }
 }
+
+/* Moderator pages */
+.flash { background: #e5f4e4; border: 1px solid #b9dfb6; border-radius: 8px; padding: 10px 14px; }
+.review { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; margin: 18px 0; }
+.review h2 { margin-top: 10px; }
+.notes { background: #fdf6e6; border-radius: 8px; padding: 8px 14px; margin: 10px 0; }
+.notes p { margin: 4px 0; }
+.review-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 18px; border-top: 1px solid var(--line); padding-top: 14px; }
+.review-actions form { margin: 0; }
+.reject-form { display: flex; gap: 8px; flex: 1; min-width: 260px; }
+.reject-form input { flex: 1; }
