@@ -58,7 +58,7 @@ class SlugBackfill(private val repository: PostRepository, private val slugs: Sl
     }
 }
 
-/** One editorial post as stored in src/main/resources/seed-posts/*.json */
+/** One editorial post as stored in the JSON files under src/main/resources/seed-posts */
 data class SeedPost(
     val title: String,
     val category: Category,
