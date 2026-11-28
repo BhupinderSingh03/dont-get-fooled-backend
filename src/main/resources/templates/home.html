@@ -36,7 +36,7 @@
             <ul><li th:each="a : ${result.advice}" th:text="${a}">Advice</li></ul>
             <div th:if="${!result.relatedPosts.isEmpty()}">
                 <h3>Read how this trick works</h3>
-                <ul><li th:each="p : ${result.relatedPosts}"><a th:href="@{/posts/{id}(id=${p.id})}" th:text="${p.title}">Post</a></li></ul>
+                <ul><li th:each="p : ${result.relatedPosts}"><a th:href="${p.url}" th:text="${p.title}">Post</a></li></ul>
             </div>
             <p class="small muted" th:text="${result.disclaimer}">Disclaimer</p>
         </div>

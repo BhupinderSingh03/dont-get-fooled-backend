@@ -35,12 +35,12 @@
 </footer>
 
 <article th:fragment="card(p)" class="card">
-    <a th:if="${p.imageUrl}" th:href="@{/posts/{id}(id=${p.id})}" class="card-image"><img th:src="${p.imageUrl}" alt="" loading="lazy"></a>
+    <a th:if="${p.imageUrl}" th:href="${p.url}" class="card-image"><img th:src="${p.imageUrl}" alt="" loading="lazy"></a>
     <div class="tags">
         <span class="tag" th:text="${p.category.displayName}">Category</span>
         <span class="tag tag-label" th:text="${p.claimLabel.name()}">FACT</span>
     </div>
-    <h3><a th:href="@{/posts/{id}(id=${p.id})}" th:text="${p.title}">Title</a></h3>
+    <h3><a th:href="${p.url}" th:text="${p.title}">Title</a></h3>
     <p class="muted" th:text="${p.summary != null ? p.summary : #strings.abbreviate(p.theTrick, 160)}">Summary</p>
     <p class="small muted">
         <span th:text="${p.helpedCount} + ' helped'">0 helped</span> ·

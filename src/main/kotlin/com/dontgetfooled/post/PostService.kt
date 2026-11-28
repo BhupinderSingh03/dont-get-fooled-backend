@@ -25,6 +25,7 @@ class PostService(
     private val transactions: TransactionTemplate,
     private val notifications: NotificationService,
     private val props: DgfProperties,
+    private val slugs: SlugAssigner,
 ) {
 
     /**
@@ -69,6 +70,7 @@ class PostService(
         post.hasImage = image != null
         // Post and image are saved together: never a post pointing at a missing image
         transactions.executeWithoutResult {
+            slugs.assign(post)
             // Flush so the post row exists before the image row that references it
             repository.saveAndFlush(post)
             if (image != null) imageRepository.save(post.id, image)
@@ -111,6 +113,15 @@ class PostService(
             .map { it.toResponse() }
             .orElseThrow { NotFoundException("Post $id not found") }
 
+    /** Finds a published post by its readable slug or, for old links, by its id. */
+    @Transactional(readOnly = true)
+    fun findPublished(key: String): PostResponse? {
+        val post = runCatching { UUID.fromString(key) }.getOrNull()
+            ?.let { repository.findById(it).orElse(null) }
+            ?: repository.findBySlug(key)
+        return post?.takeIf { it.status == PostStatus.PUBLISHED }?.toResponse()
+    }
+
     @Transactional(readOnly = true)
     fun listPublished(category: Category?, page: Int, size: Int): PageResponse<PostResponse> {
         val pageable = PageRequest.of(page, size, Sort.by(Sort.Direction.DESC, "publishedAt"))
@@ -139,7 +150,7 @@ class PostService(
             VoteType.HELPED -> "👍 Someone found this helpful (${post.helpedCount} total)"
             VoteType.SEEN_TOO -> "👀 Someone has seen this too (${post.seenTooCount} total)"
         }
-        notifications.notify("$what\n\"${post.title}\"\n${props.siteUrl}/posts/$id")
+        notifications.notify("$what\n\"${post.title}\"\n${props.siteUrl}${post.toResponse().url}")
     }
 
     // --- moderation ---

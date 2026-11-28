@@ -71,7 +71,7 @@ class ImageUploadTest {
         assertEquals(1200, stored.width)
         assertEquals(600, stored.height)
 
-        mvc.get("/posts/${post.id}").andExpect {
+        mvc.get("/posts/${post.slug}").andExpect {
             content { string(containsString("og:image")) }
             content { string(containsString("/images/posts/${post.id}.jpg")) }
         }

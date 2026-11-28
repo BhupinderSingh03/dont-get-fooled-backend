@@ -15,6 +15,19 @@
     <meta property="og:image" th:if="${ogImage}" th:content="${ogImage}">
     <meta name="twitter:card" th:if="${ogImage}" content="summary_large_image">
     <link rel="stylesheet" th:href="@{/css/site.css}">
+    <script type="application/ld+json" th:inline="javascript">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": /*[[${post.title}]]*/ "",
+      "description": /*[[${post.summary != null ? post.summary : #strings.abbreviate(post.theTrick, 160)}]]*/ "",
+      "datePublished": /*[[${post.publishedAt != null ? post.publishedAt.toString() : null}]]*/ null,
+      "image": /*[[${ogImage}]]*/ null,
+      "mainEntityOfPage": /*[[${canonicalUrl}]]*/ "",
+      "author": {"@type": "Organization", "name": /*[[${post.writerBadge != null ? post.writerBadge : 'Don\'t Get Fooled'}]]*/ ""},
+      "publisher": {"@type": "Organization", "name": "Don't Get Fooled"}
+    }
+    </script>
 </head>
 <body>
 <header th:replace="~{fragments :: header}"></header>

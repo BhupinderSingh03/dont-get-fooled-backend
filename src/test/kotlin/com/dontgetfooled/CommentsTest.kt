@@ -52,7 +52,7 @@ class CommentsTest {
         mvc.post("/posts/$id/comments") {
             param("name", "Priya")
             param("body", "Got the same call last week, they knew my name.")
-        }.andExpect { redirectedUrl("/posts/$id#comments") }
+        }.andExpect { redirectedUrl("/posts/${posts.findAll().single().slug}#comments") }
 
         mvc.post("/posts/$id/comments") { param("body", "Earn money fast at www.spam-site.example") }
             .andExpect { flash { attribute("commentError", "Links aren't allowed in comments.") } }
@@ -63,7 +63,7 @@ class CommentsTest {
         }
 
         assertEquals(1, comments.count())
-        mvc.get("/posts/$id").andExpect {
+        mvc.get("/posts/${posts.findAll().single().slug}").andExpect {
             content { string(containsString("Got the same call last week")) }
             content { string(containsString("Comments (1)")) }
             content { string(not(containsString("Bot text"))) }

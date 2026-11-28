@@ -29,7 +29,9 @@ import org.springframework.web.bind.annotation.RequestParam
 import org.springframework.web.bind.annotation.ResponseBody
 import org.springframework.web.multipart.MultipartFile
 import org.springframework.web.server.ResponseStatusException
+import org.springframework.web.servlet.ModelAndView
 import org.springframework.web.servlet.mvc.support.RedirectAttributes
+import org.springframework.web.servlet.view.RedirectView
 import java.net.URLEncoder
 import java.nio.charset.StandardCharsets
 import java.util.UUID
@@ -68,16 +70,20 @@ class WebController(
         return home(model)
     }
 
-    @GetMapping("/posts/{id}")
-    fun post(@PathVariable id: String, model: Model): String {
-        val post = findPost(id)
-        val url = "${props.siteUrl}/posts/${post.id}"
+    @GetMapping("/posts/{key}")
+    fun post(@PathVariable key: String, model: Model): ModelAndView {
+        val post = postService.findPublished(key) ?: throw ResponseStatusException(HttpStatus.NOT_FOUND)
+        // Old /posts/<uuid> links: permanent redirect, so Google moves to the readable address
+        if (key != post.url.removePrefix("/posts/")) {
+            return ModelAndView(RedirectView(post.url).apply { setStatusCode(HttpStatus.MOVED_PERMANENTLY) })
+        }
+        val url = props.siteUrl + post.url
         model.addAttribute("post", post)
         model.addAttribute("canonicalUrl", url)
         model.addAttribute("ogImage", post.imageUrl?.let { props.siteUrl + it })
         model.addAttribute("comments", commentService.forPost(post.id))
         model.addAttribute("whatsappUrl", whatsappLink(post, url))
-        return "post"
+        return ModelAndView("post")
     }
 
     @PostMapping("/posts/{id}/vote")
@@ -86,7 +92,7 @@ class WebController(
         val voteType = VoteType.entries.firstOrNull { it.name == type }
             ?: throw ResponseStatusException(HttpStatus.BAD_REQUEST)
         if (voteLimiter.tryAcquire(http.remoteAddr)) postService.vote(post.id, voteType)
-        return "redirect:/posts/${post.id}?voted=1"
+        return "redirect:${post.url}?voted=1"
     }
 
     @PostMapping("/posts/{id}/comments")
@@ -100,7 +106,7 @@ class WebController(
         redirect: RedirectAttributes,
     ): String {
         val post = findPost(id)
-        val back = "redirect:/posts/${post.id}#comments"
+        val back = "redirect:${post.url}#comments"
         if (website.isNotEmpty()) return back
         if (!commentLimiter.tryAcquire(http.remoteAddr)) {
             redirect.addFlashAttribute("commentError", "You're commenting too fast. Please wait a minute.")
@@ -184,7 +190,7 @@ class WebController(
         val urls = buildList {
             add(props.siteUrl + "/")
             Category.entries.forEach { add("${props.siteUrl}/category/${it.slug}") }
-            postService.listPublished(null, 0, 1_000).items.forEach { add("${props.siteUrl}/posts/${it.id}") }
+            postService.listPublished(null, 0, 1_000).items.forEach { add(props.siteUrl + it.url) }
         }
         return buildString {
             append("""<?xml version="1.0" encoding="UTF-8"?>""").append('\n')
@@ -198,14 +204,8 @@ class WebController(
     @ResponseBody
     fun robots() = "User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /admin\nSitemap: ${props.siteUrl}/sitemap.xml\n"
 
-    private fun findPost(id: String): PostResponse {
-        val uuid = runCatching { UUID.fromString(id) }.getOrNull() ?: throw ResponseStatusException(HttpStatus.NOT_FOUND)
-        return try {
-            postService.getPublished(uuid)
-        } catch (e: NotFoundException) {
-            throw ResponseStatusException(HttpStatus.NOT_FOUND)
-        }
-    }
+    private fun findPost(key: String): PostResponse =
+        postService.findPublished(key) ?: throw ResponseStatusException(HttpStatus.NOT_FOUND)
 
     private fun whatsappLink(post: PostResponse, url: String): String {
         val points = post.cardPoints.take(3).joinToString("\n") { "• $it" }

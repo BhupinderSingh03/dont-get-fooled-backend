@@ -34,6 +34,8 @@ data class SubmissionResponse(
 
 data class PostResponse(
     val id: UUID,
+    /** Public address of the post page, e.g. /posts/how-fake-kyc-calls-work */
+    val url: String,
     val title: String,
     val category: Category,
     val claimLabel: ClaimLabel,
@@ -73,6 +75,7 @@ data class PageResponse<T>(
 
 fun Post.toResponse() = PostResponse(
     id = id,
+    url = "/posts/" + (slug ?: id.toString()),
     title = title,
     category = category,
     claimLabel = claimLabel,

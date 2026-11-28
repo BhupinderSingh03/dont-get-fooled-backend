@@ -1,0 +1,179 @@
+[
+ {
+  "title": "No OTP shared, yet the money is gone: how SIM swap and eSIM scams hijack your phone number",
+  "category": "ONLINE_SCAMS",
+  "theTrick": "1. You get a call or SMS that looks like it's from your mobile operator: your SIM needs an 'upgrade', 'KYC', or conversion to eSIM, or it will be blocked.\n2. You're sent a link or asked to forward a code or SMS to 'complete the upgrade'.\n3. The moment you follow it, your number is moved to a new eSIM on the fraudster's phone. Your phone shows 'No service'.\n4. All calls and OTPs now go to them. They reset your banking and UPI passwords and empty your accounts within minutes.\n\nThe Indian Cybercrime Coordination Centre (I4C) issued an advisory on this in 2025, after a victim lost ₹4 lakh even though his ATM card and UPI were disabled.",
+  "whyItWorks": "Your mobile number is the master key to your bank, UPI and email, because most OTPs come by SMS. eSIM swaps need no shop visit or physical SIM, so they happen fast and silently. The calls sound official, and 'your SIM will be blocked today' creates panic.",
+  "protectionSteps": [
+   "Never click links or forward codes for 'SIM upgrade', 'eSIM activation' or 'SIM KYC'. Upgrade only in your operator's own app or store.",
+   "The Department of Telecommunications, TRAI and operators do not call you to close or block your SIM.",
+   "If your phone suddenly shows 'No service' for a long time, call your operator from another phone immediately and ask if your SIM was swapped.",
+   "Also call your bank to freeze transactions while you check.",
+   "Report at 1930 or cybercrime.gov.in straight away; speed matters."
+  ],
+  "evidenceLinks": [
+   "https://www.digit.in/news/general/esim-scam-is-targeting-users-in-india-heres-how-it-happens-and-how-to-stay-safe.html",
+   "https://www.boomlive.in/decode/scamcheck/sim-swap-esim-scams-how-scammers-can-steal-your-phone-number-29455",
+   "https://www.indiatvnews.com/technology/news/government-alerts-of-widespread-sim-card-block-scams-how-to-protect-yourself-2025-07-02-997075"
+  ]
+ },
+ {
+  "title": "You Googled the bank's helpline and called a fraudster: the fake customer care number trap",
+  "category": "ONLINE_SCAMS",
+  "theTrick": "1. You have a problem: a failed refund, a card charge, a cab fare, a hotel booking.\n2. You search Google for '<company> customer care number' and call the first number you see.\n3. The number belongs to a fraudster who planted it in search ads, fake websites, business listings or edited map entries.\n4. The 'executive' is polite and helpful. They ask you to install a screen-sharing app, share card details, or 'pay ₹10 to register the complaint'.\n5. Your account is emptied. Police in Hyderabad have reported people losing over ₹1.5 lakh this way after calling a fake credit card helpline found on Google.",
+  "whyItWorks": "People trust whatever appears at the top of Google. Fraudsters use ads and search tricks to push their numbers above the real ones, and you are already stressed about a problem, so you don't double-check.",
+  "protectionSteps": [
+   "Take customer care numbers only from the company's official website or app, or the back of your card.",
+   "Be very suspicious of customer care numbers that look like ordinary 10-digit mobile numbers.",
+   "Real support never needs your card number, CVV, OTP or UPI PIN to fix a complaint.",
+   "Never install AnyDesk, TeamViewer or other screen-sharing apps on a caller's request.",
+   "If money was taken, call 1930 or report at cybercrime.gov.in immediately."
+  ],
+  "evidenceLinks": [
+   "https://www.thenewsminute.com/article/hyderabad-cyber-crime-police-warn-people-against-google-searching-customer-care-numbers",
+   "https://www.outlookindia.com/national/don-t-trust-customer-care-numbers-from-web-searches-keralam-police"
+  ]
+ },
+ {
+  "title": "'Unpaid traffic challan, pay now': the fake e-challan message that installs malware on your phone",
+  "category": "ONLINE_SCAMS",
+  "theTrick": "1. You get an SMS or WhatsApp saying your vehicle has an unpaid traffic fine and you must pay immediately to avoid penalties or court action.\n2. The message has a link or an APK file with an official-sounding name like 'mParivahan.apk' or 'RTO Challan.apk'.\n3. The link opens a copy of the Parivahan website that steals your card or UPI details. The APK, once installed, reads your SMS and OTPs and sends them to the fraudsters.\n4. Money starts leaving your account without you approving anything.",
+  "whyItWorks": "Most vehicle owners think they might have a fine somewhere, and the message uses the government's name and urgent language. Many people don't know that apps should never be installed from a link.",
+  "protectionSteps": [
+   "Traffic police never send payment links or APK files by SMS, WhatsApp or email.",
+   "Check challans only on the official portal echallan.parivahan.gov.in or the mParivahan app from Play Store / App Store.",
+   "A real challan shows your vehicle number and the specific offence; fake ones are often vague.",
+   "Never install APK files received in messages, whatever name they have.",
+   "If you installed one, switch off mobile data, call your bank, and report at 1930 or cybercrime.gov.in."
+  ],
+  "evidenceLinks": [
+   "https://sancharsaathi.gov.in/SancharSaathiDocuments/FakeTrafficChallan/FakeTrafficChallan.pdf",
+   "https://theprint.in/india/keralam-police-warn-of-malicious-apk-scam-via-fake-e-challan-sms/3053993/",
+   "https://www.outlookmoney.com/amp/story/news/fake-traffic-e-challan-messages-can-expose-otps-trigger-unauthorised-bank-transactions-pib-warns"
+  ]
+ },
+ {
+  "title": "Money withdrawn using your fingerprint, without any OTP: the AePS cloning fraud and the 2-minute fix",
+  "category": "ONLINE_SCAMS",
+  "theTrick": "1. Your Aadhaar number and fingerprint appear on documents like property registration papers, which are often publicly available.\n2. Fraudsters lift the fingerprint image and make a fake fingerprint from silicone.\n3. Using the Aadhaar Enabled Payment System (AePS), which lets people withdraw cash at local agents with just Aadhaar number + fingerprint, they withdraw money from your linked bank account.\n4. No OTP is sent and nothing is asked of you. You may only notice when you check your balance.",
+  "whyItWorks": "AePS was built for convenience in areas without ATMs: no card, no PIN. That means your Aadhaar number and fingerprint act like an ID and password. If both leak, anyone can use them. Karnataka police reported hundreds of such cases flagged by I4C.",
+  "protectionSteps": [
+   "Lock your Aadhaar biometrics on the UIDAI website or the mAadhaar app. You can unlock them temporarily when you need fingerprint authentication.",
+   "Make sure your mobile number is updated in Aadhaar so you get alerts.",
+   "Use a masked Aadhaar (showing only the last 4 digits) when sharing copies.",
+   "Check your bank statement regularly for small cash withdrawals you didn't make.",
+   "Report unauthorised AePS withdrawals to your bank and at 1930 / cybercrime.gov.in right away."
+  ],
+  "evidenceLinks": [
+   "https://www.deccanherald.com/india/karnataka/bengaluru/lock-aadhaar-biometrics-to-prevent-fraud-experts-2798402",
+   "https://www.axis.bank.in/fraud-awareness/types-of-scams/aadhaar-enabled-payment-system-frauds",
+   "https://scroll.in/article/1059347/stolen-fingerprints-empty-bank-accounts-how-customers-are-paying-for-gaps-in-aadhaar"
+  ]
+ },
+ {
+  "title": "'I sent you money by mistake, please return it': the small deposit that costs you much more",
+  "category": "ONLINE_SCAMS",
+  "theTrick": "1. You get a small UPI credit from a stranger, say ₹500 or ₹2,000.\n2. Minutes later someone calls, sounding stressed: they sent it by mistake and need it back urgently for a medical bill.\n3. They send you a 'payment request' to make returning it 'easy', or ask you to send it to a different number.\n4. The request is for a much larger amount, or approving it with your UPI PIN gives them access. In other versions the original deposit itself came from a stolen account, and your account gets frozen in the police investigation.",
+  "whyItWorks": "Honest people feel guilty keeping someone else's money, and the caller adds emotional pressure. The 'request' looks like a refund, but entering your UPI PIN always means money leaves your account.",
+  "protectionSteps": [
+   "Don't return money directly to a stranger, however urgent they sound.",
+   "Tell them to contact their own bank to reverse a wrong transfer. That's the official process.",
+   "Contact your bank yourself and let them handle it.",
+   "Never approve a payment request or enter your UPI PIN to 'return' money.",
+   "If you feel pressured or threatened, report the number at 1930 or cybercrime.gov.in."
+  ],
+  "evidenceLinks": [
+   "https://www.phonepe.com/blog/trust-and-safety/jumped-deposit-scams-know-when-to-enter-your-upi-pin/",
+   "https://www.outlookmoney.com/news/jumped-deposit-scam-sbi-cautions-upi-users-about-fraud-risks"
+  ]
+ },
+ {
+  "title": "Bank locker robbed or burnt? The bank's liability is up to 100 times your annual rent, and other locker rules banks don't mention",
+  "category": "MONEY",
+  "theTrick": "1. Many people believe 'the bank is not responsible for what's in your locker', because that's what they're told at the branch.\n2. Banks also sometimes ask for a large fixed deposit before giving you a locker.\n\nWhat RBI's revised locker rules (in force since 1 January 2022) actually say:\n- If locker contents are lost due to fire, theft, burglary, building collapse or fraud by bank staff, the bank is liable up to 100 times the locker's annual rent.\n- A bank can ask for a term deposit covering at most 3 years' rent plus break-open charges, nothing more. On a ₹5,000/year locker, that's a maximum of ₹15,000.\n- You must sign a locker agreement on stamp paper and get a copy of it. Banks must not include unfair terms.\n- Locker rooms must be monitored by CCTV.",
+  "whyItWorks": "Customers don't read RBI circulars, so branches can repeat old practices. Many locker holders never signed or received the revised agreement at all.",
+  "protectionSteps": [
+   "Ask your branch for your copy of the signed locker agreement under RBI's revised rules.",
+   "If asked for a fixed deposit larger than 3 years' rent, refuse and quote RBI's locker directions.",
+   "Remember the cap is 100x rent, not the value of your jewellery. For high-value items, consider separate insurance.",
+   "Keep your own list and photos of locker contents.",
+   "If the bank doesn't resolve a complaint in 30 days, escalate to the RBI Ombudsman at cms.rbi.org.in."
+  ],
+  "evidenceLinks": [
+   "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12146",
+   "https://www.business-standard.com/finance/personal-finance/from-rs-700-to-rs-32000-know-the-annual-bank-locker-charges-across-india-123060800370_1.html",
+   "https://thefederal.com/news/rbi-locker-management-guidelines"
+  ]
+ },
+ {
+  "title": "Your family may have money lying forgotten in old bank accounts. Here's how to find it in 5 minutes",
+  "category": "MONEY",
+  "theTrick": "1. Old savings accounts, fixed deposits and accounts of deceased parents or grandparents often get forgotten.\n2. Deposits not operated for 10 years or more are transferred by banks to RBI's Depositor Education and Awareness (DEA) Fund.\n3. Most families never find out, and the money just sits there.\n\nWhat you can do:\n- RBI's UDGAM portal (udgam.rbi.org.in) lets you search for unclaimed deposits across many banks at one place. Thirty banks covering about 90% of such deposits were on it by March 2024.\n- You search with the account holder's name, bank, and one of: PAN, driving licence, voter ID, passport number or date of birth.\n- The money is not lost: you claim it from the bank that held it, along with applicable interest.",
+  "whyItWorks": "Nobody informs the family when an account goes dormant or is moved to the DEA Fund. Banks have little reason to chase it, so it stays unclaimed unless someone searches.",
+  "protectionSteps": [
+   "Register on udgam.rbi.org.in with your name and mobile number and search for yourself and your parents.",
+   "Note the reference number the search gives you and take it to the bank's branch with KYC documents.",
+   "For a deceased family member's account, the bank will also ask for the death certificate and legal heir/nomination documents.",
+   "UDGAM only finds the money; the claim is settled by the bank, not RBI.",
+   "Avoid agents who offer to 'recover unclaimed money' for a fee; the process is free."
+  ],
+  "evidenceLinks": [
+   "https://rbi.org.in/scripts/FS_FAQs.aspx?Id=166",
+   "https://www.freepressjournal.in/business/rbis-udgam-portal-helps-trace-unclaimed-bank-deposits-know-how-to-search-and-claim-your-money"
+  ]
+ },
+ {
+  "title": "Stuck for hours at hospital discharge waiting for 'insurance approval'? IRDAI's rule says 3 hours",
+  "category": "MONEY",
+  "theTrick": "1. You're ready to leave hospital but are told to wait for the insurer's 'final approval', often for many hours.\n2. Years after buying a policy, a claim gets rejected because of a 'pre-existing condition you didn't disclose'.\n\nWhat IRDAI's Master Circular on health insurance (29 May 2024) says:\n- Insurers must decide on cashless authorisation requests within 1 hour.\n- Final authorisation at discharge must come within 3 hours of the hospital's request. The circular says the policyholder should not be made to wait to be discharged.\n- The moratorium period is now 5 years (it was 8): after 5 years of continuous cover, a claim can't be contested for non-disclosure or misrepresentation, except established fraud.\n- A policy can't be denied renewal just because you made a claim earlier, except for fraud or non-disclosure.",
+  "whyItWorks": "Patients and families are exhausted at discharge and don't know the timelines exist, so delays are accepted as normal.",
+  "protectionSteps": [
+   "At discharge, ask the hospital desk what time the final authorisation request was sent to the insurer; the 3-hour clock starts then.",
+   "If it's late, call the insurer or TPA and cite IRDAI's Master Circular of 29 May 2024.",
+   "Keep your policy continuous: breaks can reset waiting and moratorium periods.",
+   "If a claim is rejected for 'non-disclosure' after 5 years of continuous cover, challenge it unless fraud is alleged.",
+   "Complain to the insurer's grievance cell first, then on IRDAI's Bima Bharosa portal or to the Insurance Ombudsman."
+  ],
+  "evidenceLinks": [
+   "https://www.tribuneindia.com/news/business/irdai-sets-three-hour-limit-to-settle-cashless-health-claims-626490/amp",
+   "https://www.theweek.in/news/india/2024/05/30/irdai-issues-new-master-circular-to-make-health-insurance-claims-process-more-seamless.amp.html",
+   "https://freefincal.com/?p=276909"
+  ]
+ },
+ {
+  "title": "Paying off your loan early? Banks can't charge you a penalty on floating-rate loans",
+  "category": "MONEY",
+  "theTrick": "1. You want to close your home loan or personal loan early, or move it to another bank at a lower rate.\n2. The bank says there's a 'foreclosure charge' or 'prepayment penalty' of 2–4%, or adds it quietly to the closure amount.\n\nWhat RBI's rules say:\n- Banks and NBFCs were already not allowed to charge foreclosure or prepayment penalties on floating-rate term loans to individuals for non-business purposes.\n- RBI's (Pre-payment Charges on Loans) Directions, 2025 apply to loans sanctioned or renewed on or after 1 January 2026: no prepayment charges on floating-rate loans to individuals for non-business purposes, with no minimum lock-in period.\n- For dual-rate loans, what matters is whether the loan is on a floating rate at the time you prepay.",
+  "whyItWorks": "Most borrowers don't know whether their loan is fixed or floating, and banks rely on closure paperwork nobody reads line by line.",
+  "protectionSteps": [
+   "Check your sanction letter: is your loan floating-rate or fixed-rate?",
+   "Before closing, ask the bank for a written foreclosure statement showing every charge.",
+   "If a prepayment charge appears on a floating-rate personal or home loan, object in writing and quote RBI's Pre-payment Charges on Loans Directions, 2025.",
+   "Fixed-rate loans can still carry charges as per your agreement, so read it before switching.",
+   "If unresolved in 30 days, complain to the RBI Ombudsman at cms.rbi.org.in."
+  ],
+  "evidenceLinks": [
+   "https://www.rbi.org.in/scripts/FS_Notification.aspx?Id=12878",
+   "https://www.tribuneindia.com/news/business/rbi-bars-pre-payment-charges-by-banks-for-transfer-of-floating-rates-loan-of-individual-borrowers/amp",
+   "https://www.business-standard.com/finance/personal-finance/loan-rule-changes-in-2026-faster-scores-zero-charges-you-should-know-126033000634_1.html"
+  ]
+ },
+ {
+  "title": "Builder delayed your flat by years? Under RERA you can claim interest for every month, or your full money back",
+  "category": "HOUSING",
+  "theTrick": "1. The builder promised possession on a date. That date passes, then another, then another.\n2. When you ask, they offer tiny 'compensation' from the builder-buyer agreement, like ₹5 per sq ft per month, while charging you 18–24% interest if you pay an instalment late.\n3. Many buyers keep waiting because they think the agreement's penalty clause is all they're entitled to.\n\nWhat Section 18 of the RERA Act, 2016 gives you:\n- If the builder fails to hand over possession by the agreed date, you can withdraw and get a refund of everything you paid, with interest.\n- Or, if you want to stay in the project, you're entitled to interest for every month of delay until possession, at the rate prescribed in your state's RERA rules (state RERA orders have awarded around 10% a year or more).\n- One-sided agreement clauses don't override the Act.",
+  "whyItWorks": "Builders count on buyers not knowing their statutory rights, and on long delays wearing them down. The agreement's low penalty looks 'official', so people accept it.",
+  "protectionSteps": [
+   "Find your agreed possession date in the builder-buyer agreement.",
+   "Check your project's registration on your state RERA website.",
+   "Decide what you want: refund with interest, or interest for delay until possession.",
+   "File a complaint with your state RERA authority online; you don't need a lawyer for most complaints.",
+   "Keep every payment receipt, demand letter and email from the builder."
+  ],
+  "evidenceLinks": [
+   "https://haryanarera.gov.in/assistancecontrol/viewOrderPdf/NDE5OA==",
+   "https://haryanarera.gov.in/assistancecontrol/viewOrderPdf/NTAzOA==",
+   "https://api.sci.gov.in/supremecourt/2019/26982/26982_2019_2_1501_34781_Judgement_07-Apr-2022.pdf"
+  ]
+ }
+]

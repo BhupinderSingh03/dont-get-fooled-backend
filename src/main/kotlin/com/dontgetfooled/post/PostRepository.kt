@@ -12,6 +12,14 @@ interface PostRepository : JpaRepository<Post, UUID> {
 
     fun findByStatus(status: PostStatus, pageable: Pageable): Page<Post>
 
+    fun findBySlug(slug: String): Post?
+
+    fun existsBySlug(slug: String): Boolean
+
+    fun existsByTitle(title: String): Boolean
+
+    fun findBySlugIsNull(): List<Post>
+
     fun findByStatusAndCategory(status: PostStatus, category: Category, pageable: Pageable): Page<Post>
 
     /** Simple keyword search across published posts. Swap for Postgres full-text search later. */

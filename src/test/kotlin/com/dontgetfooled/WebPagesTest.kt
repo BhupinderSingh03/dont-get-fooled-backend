@@ -12,6 +12,7 @@ import org.springframework.test.context.ActiveProfiles
 import org.springframework.test.web.servlet.MockMvc
 import org.springframework.test.web.servlet.get
 import org.springframework.test.web.servlet.post
+import kotlin.test.assertEquals
 
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -51,16 +52,25 @@ class WebPagesTest {
             status { isOk() }
             content { string(containsString("Your post is live")) }
         }
-        val id = repository.findAll().single().id
+        val saved = repository.findAll().single()
+        val id = saved.id
+        val slug = saved.slug!!
+        assertEquals("fake-parcel-customs-fee-calls", slug)
 
+        // Old id-based link redirects permanently to the readable address
         mvc.get("/posts/$id").andExpect {
+            status { isMovedPermanently() }
+            redirectedUrl("/posts/$slug")
+        }
+        mvc.get("/posts/$slug").andExpect {
             status { isOk() }
             content { string(containsString("Fake parcel customs fee calls")) }
             content { string(containsString("https://wa.me/?text=")) }
             content { string(containsString("Never pay fees over UPI to callers")) }
         }
         mvc.get("/category/online-scams").andExpect { content { string(containsString("Fake parcel customs fee calls")) } }
-        mvc.get("/sitemap.xml").andExpect { content { string(containsString("/posts/$id")) } }
+        mvc.get("/sitemap.xml").andExpect { content { string(containsString("/posts/$slug")) } }
+        mvc.get("/posts/$slug").andExpect { content { string(containsString("application/ld+json")) } }
     }
 
     @Test
@@ -75,10 +85,10 @@ class WebPagesTest {
     @Test
     fun `vote redirects back to the post`() {
         writePost()
-        val id = repository.findAll().single().id
-        mvc.post("/posts/$id/vote") { param("type", "HELPED") }.andExpect {
+        val post = repository.findAll().single()
+        mvc.post("/posts/${post.id}/vote") { param("type", "HELPED") }.andExpect {
             status { is3xxRedirection() }
-            redirectedUrl("/posts/$id?voted=1")
+            redirectedUrl("/posts/${post.slug}?voted=1")
         }
     }
 
