@@ -137,3 +137,16 @@ input[type=file] { font: inherit; }
 .stats-table { border-collapse: collapse; width: 100%; background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
 .stats-table th, .stats-table td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--line); }
 .stats-table th { font-size: 0.85rem; color: var(--muted); font-weight: 600; }
+
+/* Insider banner on the home page */
+.insider-banner { background: #1f1a17; color: #fff; border-radius: 14px; padding: 24px 24px 26px; margin: 8px 0 28px; text-align: center; }
+.insider-kicker { font-size: clamp(1.35rem, 3.2vw, 2rem); font-weight: 800; line-height: 1.25; margin: 0 0 10px; color: #ffb48a; }
+.insider-text { font-size: 1.05rem; line-height: 1.55; margin: 0 auto 18px; max-width: 720px; color: #eee; }
+.btn-big { font-size: 1.05rem; padding: 14px 22px; display: inline-block; }
+.pulse { animation: dgf-pulse 1.8s ease-in-out infinite; box-shadow: 0 0 0 0 rgba(255, 120, 60, .7); }
+@keyframes dgf-pulse {
+  0%   { transform: scale(1);    box-shadow: 0 0 0 0 rgba(255, 120, 60, .7); }
+  50%  { transform: scale(1.04); box-shadow: 0 0 0 12px rgba(255, 120, 60, 0); }
+  100% { transform: scale(1);    box-shadow: 0 0 0 0 rgba(255, 120, 60, 0); }
+}
+@media (prefers-reduced-motion: reduce) { .pulse { animation: none; } }
