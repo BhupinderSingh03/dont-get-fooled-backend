@@ -1,0 +1,362 @@
+[
+ {
+  "title": "'Papa, I've been arrested, send money now': AI can now clone your child's voice from a few seconds of video",
+  "category": "TECH_AI",
+  "theTrick": "1. You get a call. It sounds exactly like your son, daughter or sibling, crying or panicking: an accident, an arrest, a kidnapping.\n2. Then a 'police officer' or 'lawyer' takes over and asks for money by UPI immediately, and tells you not to call anyone.\n3. The voice was generated with AI from a few seconds of audio taken from Instagram reels, YouTube videos or WhatsApp voice notes.",
+  "whyItWorks": "Hearing a loved one in distress switches off careful thinking. Voice-cloning tools are now cheap and easy, and many families post videos publicly.",
+  "protectionSteps": [
+   "Hang up and call your family member back on their own number, or call someone who is with them.",
+   "Agree a family 'safe word' that only you know, and ask for it in any emergency call.",
+   "Real police don't demand money by UPI to release someone.",
+   "Limit public videos with clear voice recordings of children and elderly parents.",
+   "Report the number at 1930 or cybercrime.gov.in."
+  ],
+  "evidenceLinks": [
+   "https://cybercrime.gov.in",
+   "https://www.cert-in.org.in"
+  ]
+ },
+ {
+  "title": "A famous businessman or the Finance Minister 'recommending' an investment app? It's a deepfake ad",
+  "category": "TECH_AI",
+  "theTrick": "1. On Facebook, Instagram or YouTube you see a video of a famous industrialist, cricketer, news anchor or minister recommending a trading app that 'guarantees' daily returns.\n2. The video is a deepfake: real footage with AI-generated voice and lip movements.\n3. You sign up, deposit money, see fake profits on a dashboard, and can never withdraw. When you try, you're asked for 'tax' or 'release fees'.",
+  "whyItWorks": "We trust familiar faces, and deepfakes look real on a small phone screen. The ads are paid, so they appear on trusted platforms.",
+  "protectionSteps": [
+   "No real public figure promotes guaranteed-return apps; treat any such video as fake.",
+   "Check the platform is registered with SEBI (sebi.gov.in) before investing; real brokers are listed there.",
+   "Never pay 'tax' or 'fees' to withdraw your own profits; that is always a scam.",
+   "Search the claim on PIB Fact Check (factcheck.pib.gov.in), which regularly debunks fake videos of officials.",
+   "Report the ad on the platform and at cybercrime.gov.in or 1930."
+  ],
+  "evidenceLinks": [
+   "https://www.sebi.gov.in",
+   "https://factcheck.pib.gov.in",
+   "https://cybercrime.gov.in"
+  ]
+ },
+ {
+  "title": "'Redeem your reward points before they expire': the bank SMS that installs a phone-stealing app",
+  "category": "ONLINE_SCAMS",
+  "theTrick": "1. You get an SMS or WhatsApp: your credit card or bank reward points worth a few thousand rupees expire today.\n2. The link opens a page that looks like your bank, or asks you to install an app (an APK file).\n3. The app asks for SMS permissions. Once installed, it reads your OTPs and forwards them, and the fraudsters make transactions on your card or account.",
+  "whyItWorks": "Everyone has some reward points, and 'expiring today' creates urgency. Installing an app feels harmless, but SMS permissions give away your OTPs.",
+  "protectionSteps": [
+   "Check reward points only inside your bank's official app or website, never from links.",
+   "Banks never ask you to install apps from links or WhatsApp.",
+   "Don't allow 'read SMS' permission to unknown apps.",
+   "If you installed one, uninstall it, switch off data, and call your bank to block cards.",
+   "Report at 1930 or cybercrime.gov.in."
+  ],
+  "evidenceLinks": [
+   "https://cybercrime.gov.in",
+   "https://www.cert-in.org.in"
+  ]
+ },
+ {
+  "title": "'High-salary job in Thailand, visa free': the overseas job offer that ends in cyber-slavery",
+  "category": "ONLINE_SCAMS",
+  "theTrick": "1. An agent or a social media post offers a well-paid 'data entry', 'customer support' or 'digital marketing' job in Thailand, Laos, Cambodia or Myanmar.\n2. Travel is arranged quickly, often on a tourist visa.\n3. On arrival, passports are taken and people are moved across borders to compounds where they're forced to run online scams against other people, under threats.\n\nThe Ministry of External Affairs has issued repeated advisories about such fake job rackets and has helped rescue many Indians from these compounds.",
+  "whyItWorks": "The salary looks life-changing, the agent seems friendly, and 'visa on arrival' sounds easy. Victims don't realise a genuine job abroad needs a work visa, not a tourist visa.",
+  "protectionSteps": [
+   "Check that the recruiting agent is registered on the MEA's eMigrate portal (emigrate.gov.in).",
+   "A real overseas job needs a work visa and a written contract before you travel.",
+   "Verify the company independently; be very wary of jobs found only through Telegram or WhatsApp.",
+   "Read MEA and Indian embassy advisories for the country before going.",
+   "If someone you know is trapped, contact the Indian embassy in that country and the MEA."
+  ],
+  "evidenceLinks": [
+   "https://www.mea.gov.in",
+   "https://emigrate.gov.in"
+  ]
+ },
+ {
+  "title": "'I'm an Army officer, I'll buy your sofa': the OLX/marketplace buyer who sends a QR code",
+  "category": "ONLINE_SCAMS",
+  "theTrick": "1. You list something for sale online. A 'buyer' agrees to your price immediately, without bargaining.\n2. They say they're in the Army or CRPF and getting transferred, so they can't come; they'll pay online.\n3. They send a QR code or a payment request and say 'scan this to receive the money' or 'enter your PIN to accept'.\n4. Money leaves your account. They then ask you to 'try again', and you lose more.",
+  "whyItWorks": "Uniform and transfer stories create trust and urgency. Many people don't know that scanning a QR or entering a PIN always sends money out.",
+  "protectionSteps": [
+   "You never need to scan a QR code or enter your UPI PIN to receive money.",
+   "Be suspicious of buyers who agree instantly and can't meet in person.",
+   "Prefer cash or a confirmed bank transfer before handing over the item.",
+   "Don't share OTPs or screenshots of your banking app.",
+   "Report at 1930 or cybercrime.gov.in."
+  ],
+  "evidenceLinks": [
+   "https://cybercrime.gov.in",
+   "https://www.npci.org.in"
+  ]
+ },
+ {
+  "title": "Booked a Kedarnath helicopter or temple room online and nobody turned up? The fake pilgrimage booking sites",
+  "category": "ONLINE_SCAMS",
+  "theTrick": "1. You search for 'Kedarnath helicopter booking', a famous temple's guest house, or a holiday villa.\n2. You land on a professional-looking website or call a number from an ad, and pay an advance by UPI.\n3. You get a 'confirmation' on WhatsApp, but no booking exists.\n\nPolice and the government have repeatedly warned about fake websites and social media pages for pilgrimage services. For example, Kedarnath helicopter tickets are officially sold only through IRCTC's heliyatra portal.",
+  "whyItWorks": "Pilgrimage services are in high demand and often sell out, so people grab any available offer. Fake sites copy logos and photos from real ones.",
+  "protectionSteps": [
+   "Book only through the official portal named by the temple board or state government (for Kedarnath helicopters: heliyatra.irctc.co.in).",
+   "Don't trust booking numbers from search ads or social media pages.",
+   "Be suspicious of payment requests to personal UPI IDs or bank accounts.",
+   "Check the web address carefully; fake sites use similar spellings.",
+   "Report at 1930 or cybercrime.gov.in."
+  ],
+  "evidenceLinks": [
+   "https://heliyatra.irctc.co.in",
+   "https://cybercrime.gov.in"
+  ]
+ },
+ {
+  "title": "Your online friend abroad sent you a gift, now 'customs' wants money: the romance and gift parcel scam",
+  "category": "ONLINE_SCAMS",
+  "theTrick": "1. You meet someone on a dating app, matrimonial site or Instagram. They live abroad: a doctor, engineer, or soldier.\n2. After weeks of chatting, they send you an expensive 'gift' with jewellery, phones or foreign currency.\n3. A 'customs officer' or 'courier' calls: the parcel is held, and you must pay customs duty, then a fine, then an anti-money-laundering fee.\n4. The payments keep increasing until you stop. There is no gift and no friend.",
+  "whyItWorks": "The emotional bond makes victims want to believe it. Customs and courier names sound official, and each payment feels like the last one.",
+  "protectionSteps": [
+   "Customs never asks for duty to be paid into a personal bank account or UPI ID.",
+   "Be cautious about online relationships where you've never had a live video call.",
+   "Never send money to someone you haven't met in person.",
+   "Talk to a friend or family member before paying anything.",
+   "Report at 1930 or cybercrime.gov.in."
+  ],
+  "evidenceLinks": [
+   "https://www.cbic.gov.in",
+   "https://cybercrime.gov.in"
+  ]
+ },
+ {
+  "title": "'Your income tax refund of ₹15,490 is approved, verify your account': the fake refund SMS",
+  "category": "ONLINE_SCAMS",
+  "theTrick": "1. Around tax season you get an SMS or email: your refund is approved, click the link to verify your bank account.\n2. The site looks like the Income Tax portal and asks for your card number, CVV, net-banking password or OTP.\n3. That information is used to take money from your account.",
+  "whyItWorks": "Many people are actually waiting for a refund, so the message feels expected. The fake page copies the department's logo and design.",
+  "protectionSteps": [
+   "The Income Tax Department doesn't ask for card PINs, passwords or OTPs by SMS or email.",
+   "Check your refund status only by logging in on incometax.gov.in yourself.",
+   "Refunds go to the bank account you pre-validated on the portal; there's nothing to 'verify' by link.",
+   "Forward suspicious emails to the department's phishing reporting address listed on incometax.gov.in.",
+   "Report at 1930 or cybercrime.gov.in."
+  ],
+  "evidenceLinks": [
+   "https://www.incometax.gov.in",
+   "https://cybercrime.gov.in"
+  ]
+ },
+ {
+  "title": "Dial this code to 'fix your network'? The call-forwarding trick that hands over your WhatsApp and bank OTPs",
+  "category": "ONLINE_SCAMS",
+  "theTrick": "1. A caller claiming to be from your mobile operator or a courier says there's a problem with your SIM or delivery.\n2. They ask you to dial a short code, often starting with *401* or *21*, followed by a number.\n3. That code quietly forwards all your calls to the fraudster's number.\n4. They then request OTPs by voice call for your WhatsApp, bank or other accounts, and take them over.\n\nThe Department of Telecommunications has warned people not to dial such codes on a caller's instruction.",
+  "whyItWorks": "People don't know that USSD codes can change phone settings. The instruction sounds technical and harmless.",
+  "protectionSteps": [
+   "Never dial codes like *401#, *21* or similar because a caller asked you to.",
+   "If you think you did, dial ##002# to cancel all call forwarding.",
+   "Turn on two-step verification in WhatsApp (Settings > Account).",
+   "Your operator won't call asking you to dial codes to fix your network.",
+   "Report the number on Sanchar Saathi's Chakshu facility and at 1930."
+  ],
+  "evidenceLinks": [
+   "https://sancharsaathi.gov.in",
+   "https://cybercrime.gov.in"
+  ]
+ },
+ {
+  "title": "Find out if someone has a SIM card in your name, in 2 minutes",
+  "category": "TECH_AI",
+  "theTrick": "1. Your ID documents (Aadhaar or other KYC) are used at many shops and agents.\n2. Some dishonest retailers use the same ID to activate extra SIM cards, which are sold to fraudsters.\n3. Crimes are then committed using numbers registered in your name, and you have no idea.\n\nThe Department of Telecommunications' Sanchar Saathi portal lets you see all mobile connections registered against your ID and report the ones that aren't yours. It also lets you block a lost or stolen phone using its IMEI number.",
+  "whyItWorks": "People never imagine extra SIMs could exist in their name, so they never check.",
+  "protectionSteps": [
+   "Visit sancharsaathi.gov.in (or the Sanchar Saathi app) and open 'Know Your Mobile Connections'.",
+   "Log in with your mobile number and OTP to see the numbers linked to you.",
+   "Report any number that isn't yours as 'Not my number'.",
+   "Use 'Block your lost/stolen mobile' on the same portal if your phone is stolen.",
+   "Report fraud calls and messages using the 'Chakshu' facility."
+  ],
+  "evidenceLinks": [
+   "https://sancharsaathi.gov.in",
+   "https://www.pib.gov.in"
+  ]
+ },
+ {
+  "title": "Phone stolen? You can block it across all networks so it's useless to the thief",
+  "category": "TECH_AI",
+  "theTrick": "1. Your phone is stolen or lost. You block your SIM, but the handset itself can be used with a new SIM, sold, or used for crimes.\n2. Many people think nothing more can be done.\n\nWhat the government system does: through Sanchar Saathi (the CEIR system of the Department of Telecommunications) you can block your phone's IMEI number. Once blocked, it won't work on any Indian network, and if someone puts in a SIM, it can be traced. You can unblock it if you recover the phone.",
+  "whyItWorks": "Most people don't know their phone has a unique IMEI number, or that a national blocking system exists.",
+  "protectionSteps": [
+   "Note your IMEI now by dialling *#06#, and keep it with your bill.",
+   "If stolen, file a police complaint (many states allow online FIRs for lost phones) and keep the copy.",
+   "Get a duplicate SIM for your number from your operator.",
+   "Go to sancharsaathi.gov.in > 'Block your lost/stolen mobile' and submit the details.",
+   "Unblock on the same portal when you get your phone back."
+  ],
+  "evidenceLinks": [
+   "https://sancharsaathi.gov.in",
+   "https://www.ceir.gov.in"
+  ]
+ },
+ {
+  "title": "Fake 'countdown timers', hidden charges and forced subscriptions: the dark patterns that are now banned",
+  "category": "TECH_AI",
+  "theTrick": "1. 'Only 2 left!' and a countdown timer that resets every time you refresh.\n2. A cheap price on the first page, then 'platform fees', 'convenience fees' and 'handling charges' appear at checkout.\n3. An insurance or donation box ticked by default in your cart.\n4. A free trial that's easy to start but almost impossible to cancel.\n\nThe Central Consumer Protection Authority issued Guidelines for Prevention and Regulation of Dark Patterns in 2023, listing tricks like false urgency, basket sneaking, drip pricing, confirm-shaming, forced action and subscription traps as unfair trade practices.",
+  "whyItWorks": "These designs exploit how people shop quickly on phones. Each trick is small, so people don't complain.",
+  "protectionSteps": [
+   "Check the final payable amount before paying, not the first price shown.",
+   "Look for pre-ticked add-ons in the cart and remove them.",
+   "Take screenshots of fake timers, hidden fees or cancellation hurdles.",
+   "Complain to the National Consumer Helpline (1915 or consumerhelpline.gov.in).",
+   "For repeated issues, file a consumer complaint or report to the CCPA."
+  ],
+  "evidenceLinks": [
+   "https://consumeraffairs.nic.in",
+   "https://consumerhelpline.gov.in"
+  ]
+ },
+ {
+  "title": "Charging your phone at a public USB port? The 'juice jacking' warning, and simple fixes",
+  "category": "TECH_AI",
+  "theTrick": "1. At airports, railway stations, cafés or buses you plug your phone into a public USB charging port.\n2. A tampered port or cable can try to transfer data or install malware through the same USB connection.\n3. Public Wi-Fi has a similar risk: fake hotspots with names like 'Airport_Free_WiFi' can capture what you type.\n\nIndian authorities, including CERT-In and the RBI, have included public charging and public Wi-Fi in their cyber safety advice.",
+  "whyItWorks": "A dying phone battery makes people use whatever port is available. USB looks like just a power cable.",
+  "protectionSteps": [
+   "Use your own charger plugged into a wall socket, or carry a power bank.",
+   "If you must use USB, use a 'charge-only' cable or USB data blocker.",
+   "If your phone asks 'Trust this device?' or 'Allow data transfer?', choose No.",
+   "Don't do banking on public Wi-Fi; use mobile data instead.",
+   "Keep your phone's software updated."
+  ],
+  "evidenceLinks": [
+   "https://www.cert-in.org.in",
+   "https://www.rbi.org.in"
+  ]
+ },
+ {
+  "title": "A loan you never took is on your credit report? How fraudsters use your PAN, and how to catch it",
+  "category": "MONEY",
+  "theTrick": "1. Your PAN and Aadhaar copies are shared everywhere: SIM shops, rentals, jobs, loan apps.\n2. Fraudsters use them to take small loans or 'buy now pay later' credit in your name on digital lending apps.\n3. You find out only when your own loan is rejected or a recovery agent calls about a debt you never took.",
+  "whyItWorks": "Small loans get approved quickly with minimal checks, and victims rarely look at their credit report until it's too late.",
+  "protectionSteps": [
+   "Check your credit report at least once or twice a year; each credit bureau gives a free report.",
+   "Look for loans, enquiries or credit cards you don't recognise.",
+   "If you find one, report it to the lender in writing as fraud and file a complaint at cybercrime.gov.in.",
+   "Raise a dispute with the credit bureau to remove the incorrect entry.",
+   "Share masked Aadhaar and write the purpose and date on any ID photocopy you hand over."
+  ],
+  "evidenceLinks": [
+   "https://www.cibil.com",
+   "https://cybercrime.gov.in",
+   "https://cms.rbi.org.in"
+  ]
+ },
+ {
+  "title": "'Register for the free laptop / ₹12,000 yojana here': fake government scheme websites that collect fees and data",
+  "category": "ONLINE_SCAMS",
+  "theTrick": "1. A WhatsApp forward or YouTube video says the government is giving free laptops, cash, tractors, or a new 'yojana' for youth or women.\n2. There's a link to register, with a small 'registration fee' of ₹100–500.\n3. You submit Aadhaar, bank details and a photo. No benefit ever comes, and your data may be misused.\n\nPIB Fact Check regularly flags such fake schemes and websites.",
+  "whyItWorks": "Many genuine schemes exist, so a new one sounds believable. A small fee doesn't feel like a big risk.",
+  "protectionSteps": [
+   "Real government schemes are announced on official .gov.in or .nic.in websites and by PIB.",
+   "Search the scheme name on factcheck.pib.gov.in before registering.",
+   "Government schemes rarely charge registration fees; be extra wary if one does.",
+   "Don't share Aadhaar or bank details on unofficial sites.",
+   "Report fake sites at cybercrime.gov.in."
+  ],
+  "evidenceLinks": [
+   "https://factcheck.pib.gov.in",
+   "https://www.myscheme.gov.in"
+  ]
+ },
+ {
+  "title": "That 70% off 'sale' site from an Instagram ad: how fake online shops take your money",
+  "category": "ONLINE_SCAMS",
+  "theTrick": "1. An ad shows branded shoes, phones or clothes at 70–90% off. The website looks professional.\n2. You pay online, often only by UPI or prepaid.\n3. Nothing arrives, or a cheap fake arrives. The website has no working phone number, and it disappears after a few weeks.",
+  "whyItWorks": "Social media ads target people based on what they like, and the prices feel like a lucky find.",
+  "protectionSteps": [
+   "Be suspicious of huge discounts on new or branded items from unknown sites.",
+   "Check the domain age and reviews outside the site itself; search '<site name> scam'.",
+   "Prefer cash on delivery or payment methods with buyer protection.",
+   "Real businesses list a physical address, GST number and grievance officer.",
+   "If cheated, report at 1930 or cybercrime.gov.in and the National Consumer Helpline (1915)."
+  ],
+  "evidenceLinks": [
+   "https://consumerhelpline.gov.in",
+   "https://cybercrime.gov.in"
+  ]
+ },
+ {
+  "title": "A stranger video-calls you and records you: how sextortion works, and why paying never ends it",
+  "category": "ONLINE_SCAMS",
+  "theTrick": "1. A friendly stranger messages you on social media or a dating app and quickly moves to a video call.\n2. During the call, an explicit video plays on their side, and your face is recorded along with it.\n3. Soon you get threats: pay, or the video goes to your family, employer or social media. Sometimes a fake 'police officer' or 'YouTube official' calls asking for money to 'remove' it.\n4. Every payment leads to a bigger demand.",
+  "whyItWorks": "Shame and fear stop victims from telling anyone. The scammers rely on panic and secrecy.",
+  "protectionSteps": [
+   "Don't pay; payment almost always leads to more demands.",
+   "Stop responding, block the accounts, and don't delete the chats (they are evidence).",
+   "Report at cybercrime.gov.in or 1930; complaints can be filed confidentially.",
+   "Report the account on the platform; most platforms remove such content quickly.",
+   "Talk to someone you trust; this is a crime against you, not something you did wrong."
+  ],
+  "evidenceLinks": [
+   "https://cybercrime.gov.in",
+   "https://www.stopncii.org"
+  ]
+ },
+ {
+  "title": "Bought gold jewellery without checking the 6-digit HUID? How to verify hallmarking on your phone",
+  "category": "MONEY",
+  "theTrick": "1. A jeweller sells you jewellery as '22 carat' with a stamp that looks like a hallmark.\n2. Later, when you sell or exchange it, another jeweller says the purity is lower.\n\nWhat the rules say: hallmarking of gold jewellery is mandatory in notified districts, and since April 2023 hallmarked jewellery must carry a 6-digit alphanumeric HUID (Hallmark Unique Identification) code along with the BIS mark and purity grade. You can check any HUID in the BIS CARE app to see the purity, the jeweller and the hallmarking centre.",
+  "whyItWorks": "Buyers trust family jewellers and rarely know what a valid hallmark looks like or that it can be checked instantly.",
+  "protectionSteps": [
+   "Look for three marks: the BIS logo, purity (e.g. 22K916) and the 6-digit HUID.",
+   "Verify the HUID in the BIS CARE app ('Verify HUID') before paying.",
+   "Ask for a bill showing weight, purity, making charges and hallmarking charges separately.",
+   "If the purity is wrong, complain through the BIS CARE app or the BIS website.",
+   "Keep the bill for future sale or exchange."
+  ],
+  "evidenceLinks": [
+   "https://www.bis.gov.in",
+   "https://consumerhelpline.gov.in"
+  ]
+ },
+ {
+  "title": "Restaurant added a 'service charge' to your bill? You don't have to pay it",
+  "category": "MONEY",
+  "theTrick": "1. Your restaurant bill includes a 'service charge' of 5–15%, sometimes with GST charged on it too.\n2. When you question it, staff say it's compulsory or 'government approved'.\n\nWhat the rules say: the Central Consumer Protection Authority's 2022 guidelines say restaurants can't add a service charge automatically or by default, can't collect it under any other name, and can't force customers to pay it. Tipping is your choice. If it's added, you can ask for it to be removed.",
+  "whyItWorks": "It looks like a tax, it's printed on the bill, and few people want an argument at the end of a meal.",
+  "protectionSteps": [
+   "Check the bill before paying and ask for the service charge to be removed.",
+   "Tip separately if you want to; that's your choice.",
+   "If refused, note the restaurant name and bill, and complain to the National Consumer Helpline (1915) or its app.",
+   "You can also complain to the district Collector or the CCPA by email.",
+   "Keep a photo of the bill as evidence."
+  ],
+  "evidenceLinks": [
+   "https://consumeraffairs.nic.in",
+   "https://consumerhelpline.gov.in"
+  ]
+ },
+ {
+  "title": "Paying more than MRP for cold drinks and water at stations and theatres? That's an offence",
+  "category": "MONEY",
+  "theTrick": "1. At railway stations, cinemas, tourist spots or highway dhabas, a bottle of water or a cold drink costs more than its printed MRP ('cooling charges').\n2. Or the MRP on the label is covered or scratched off.\n\nWhat the law says: under the Legal Metrology (Packaged Commodities) Rules, MRP is the maximum retail price inclusive of all taxes, and selling a packaged product above MRP is an offence. Packaged products must also show the manufacturer, net quantity and consumer care details.",
+  "whyItWorks": "People in a hurry pay without checking, and sellers know few customers will complain.",
+  "protectionSteps": [
+   "Check the MRP on the pack and refuse to pay more.",
+   "Ask for a bill.",
+   "Complain to the National Consumer Helpline (1915) or its app with a photo of the product and bill.",
+   "You can also complain to your state's Legal Metrology department.",
+   "For railway stations, you can complain on RailMadad (139 or railmadad.indianrailways.gov.in)."
+  ],
+  "evidenceLinks": [
+   "https://consumeraffairs.nic.in",
+   "https://consumerhelpline.gov.in",
+   "https://railmadad.indianrailways.gov.in"
+  ]
+ },
+ {
+  "title": "Free air, drinking water and toilets at every petrol pump, and how to check you got the full quantity",
+  "category": "MONEY",
+  "theTrick": "1. You pay for 10 litres, but the meter didn't start at zero, or the pump quickly 'jumped'.\n2. You ask for air and are told the machine is broken or it's a paid service.\n\nWhat oil marketing companies' rules say: retail outlets of companies like IOCL, BPCL and HPCL must provide free air, drinking water and toilets, and keep a first-aid kit. Each pump must have a certified 5-litre measure, and you have the right to ask for a quantity check. You can also ask for a filter paper test to check petrol quality.",
+  "whyItWorks": "Customers don't watch the meter closely, and few know they can demand a quantity test.",
+  "protectionSteps": [
+   "Make sure the meter shows zero before fuelling starts.",
+   "Ask for a 5-litre measure test if you suspect short delivery.",
+   "Ask for the complaint book and the oil company's helpline; numbers are displayed at the pump.",
+   "Use the free air, water and toilet facilities; they're meant for customers.",
+   "Complain on the oil company's app/website or the National Consumer Helpline (1915)."
+  ],
+  "evidenceLinks": [
+   "https://iocl.com",
+   "https://consumerhelpline.gov.in"
+  ]
+ }
+]

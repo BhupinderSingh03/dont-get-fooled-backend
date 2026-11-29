@@ -1,0 +1,361 @@
+[
+ {
+  "title": "Money debited but the ATM gave no cash, or a UPI payment failed? The bank owes you ₹100 a day if it delays the refund",
+  "category": "MONEY",
+  "theTrick": "1. The ATM doesn't give cash, or a UPI/card payment fails, but money is debited from your account.\n2. The bank says 'wait, it will come back', and days or weeks pass.\n\nWhat RBI's rules (Turn Around Time framework for failed transactions, 2019) say: for a failed ATM withdrawal, the amount must be reversed within 5 days after the transaction (T+5). For many other failed digital transactions, including UPI and card payments, there are fixed reversal timelines too. If the bank misses the deadline, it must pay you ₹100 per day of delay, automatically, without you having to ask.",
+  "whyItWorks": "Most customers just wait patiently, never knowing that compensation is owed for delays.",
+  "protectionSteps": [
+   "Note the date, time, amount and transaction reference number.",
+   "Complain to your bank immediately through its app, website or branch, and keep the complaint number.",
+   "If the refund is late, ask for the ₹100/day compensation, quoting RBI's TAT circular of September 2019.",
+   "If the bank doesn't resolve it within 30 days, complain to the RBI Ombudsman at cms.rbi.org.in.",
+   "For UPI, you can also raise a complaint inside your UPI app."
+  ],
+  "evidenceLinks": [
+   "https://www.rbi.org.in",
+   "https://cms.rbi.org.in"
+  ]
+ },
+ {
+  "title": "Money stolen from your account? Report within 3 days and the law says you may lose nothing",
+  "category": "MONEY",
+  "theTrick": "1. You notice an unauthorised transaction: a card payment you didn't make, a net-banking transfer, or a UPI debit you never approved.\n2. You delay reporting because you're unsure what to do, or you first try to call the merchant.\n\nWhat RBI's 2017 customer liability rules say: if the fraud happened due to the bank's fault, or a third-party breach where neither you nor the bank was at fault, and you report it within 3 working days of being informed, your liability is zero. The bank must credit (shadow reverse) the amount within 10 working days of your report. Delayed reporting increases your liability. If you shared your OTP or PIN, the loss is generally yours until you report it.",
+  "whyItWorks": "People don't know that speed matters this much, and banks don't always explain these rights at the counter.",
+  "protectionSteps": [
+   "Report the transaction to your bank immediately, by its helpline, app or email, and save the acknowledgement.",
+   "Also report at 1930 or cybercrime.gov.in; quick reporting can help freeze the money.",
+   "Ask the bank to credit the amount within 10 working days as per RBI's limited liability rules.",
+   "Keep SMS and email alerts on so you see transactions immediately.",
+   "If unresolved, complain to the RBI Ombudsman at cms.rbi.org.in."
+  ],
+  "evidenceLinks": [
+   "https://www.rbi.org.in",
+   "https://cms.rbi.org.in",
+   "https://cybercrime.gov.in"
+  ]
+ },
+ {
+  "title": "Want to close your credit card? The bank must do it within 7 working days, or pay you ₹500 a day",
+  "category": "MONEY",
+  "theTrick": "1. You ask to close your credit card. The bank keeps you on hold, offers 'retention offers', or says it needs a written letter at the branch.\n2. Months later, an annual fee is charged on the card you thought was closed.\n\nWhat RBI's Credit Card Master Direction (2022) says: a request to close a card must be honoured within 7 working days if you've cleared all dues. If the bank doesn't close it in time, it must pay you ₹500 for each day of delay. Banks must offer multiple ways to request closure, like a helpline, email, app or website. Cards can't be issued or upgraded without your explicit consent.",
+  "whyItWorks": "Banks earn fees from active cards, so the closure process is made slow and tiring.",
+  "protectionSteps": [
+   "Pay all dues first, then request closure in writing (email or app) and keep the reference.",
+   "Ask for confirmation of closure and a no-dues statement.",
+   "If it isn't closed in 7 working days, claim ₹500 per day under RBI's credit card directions.",
+   "Check your credit report later to confirm the card shows as closed.",
+   "Complain to the RBI Ombudsman at cms.rbi.org.in if the bank doesn't comply."
+  ],
+  "evidenceLinks": [
+   "https://www.rbi.org.in",
+   "https://cms.rbi.org.in"
+  ]
+ },
+ {
+  "title": "Home loan fully repaid, but the bank still has your property papers? 30 days, or ₹5,000 per day",
+  "category": "HOUSING",
+  "theTrick": "1. You pay off your home loan or loan against property.\n2. The bank says the original sale deed and documents are 'at the central office' or 'being processed', and you wait for months.\n3. Sometimes documents are lost altogether.\n\nWhat RBI's 2023 circular on release of movable/immovable property documents says: after full repayment, the lender must return all original documents and remove any charge registered on the property within 30 days. If it delays because of its own fault, it must pay you ₹5,000 per day of delay. If documents are lost or damaged, the lender must help you get certified copies and bear the cost, plus compensation.",
+  "whyItWorks": "Borrowers are relieved that the loan is over, and don't push for the papers until they want to sell or take a new loan.",
+  "protectionSteps": [
+   "When closing the loan, ask in writing for all original documents and the no-dues certificate.",
+   "Check that the charge on your property is removed from the CERSAI registry and land records.",
+   "If documents aren't returned within 30 days, claim ₹5,000 per day, quoting RBI's circular of September 2023.",
+   "Keep a list of all original documents you gave the bank at the time of the loan.",
+   "Complain to the RBI Ombudsman at cms.rbi.org.in if needed."
+  ],
+  "evidenceLinks": [
+   "https://www.rbi.org.in",
+   "https://cms.rbi.org.in"
+  ]
+ },
+ {
+  "title": "Bank charging penalties for low balance and making your account go negative? RBI says it can't",
+  "category": "MONEY",
+  "theTrick": "1. Your savings account falls below the minimum balance, maybe because it's an old or unused account.\n2. The bank keeps deducting penalties, and the balance goes negative. Then it says you 'owe' the bank money.\n\nWhat RBI's rules say: banks must inform you by SMS, email or letter when your balance falls below the minimum, and give you a month to restore it before charging. Penalties must be proportionate to the shortfall, and charging them must not turn your balance negative. You can also ask to convert to a Basic Savings Bank Deposit Account (BSBDA), which has no minimum balance requirement.",
+  "whyItWorks": "People don't use old accounts or read bank notices, so penalties pile up quietly.",
+  "protectionSteps": [
+   "Close accounts you don't use, after getting a closure confirmation.",
+   "If your balance became negative due to penalties, ask the bank to reverse it, quoting RBI's rules on minimum balance penalties.",
+   "Ask to convert to a BSBDA (zero-balance) account if you can't keep a minimum balance.",
+   "Check the bank's schedule of charges before opening any account.",
+   "Escalate to the RBI Ombudsman at cms.rbi.org.in if refused."
+  ],
+  "evidenceLinks": [
+   "https://www.rbi.org.in",
+   "https://cms.rbi.org.in"
+  ]
+ },
+ {
+  "title": "Recovery agents calling at midnight and threatening your family? RBI has strict rules for them",
+  "category": "MONEY",
+  "theTrick": "1. You fall behind on a loan or credit card payment.\n2. Recovery agents call repeatedly late at night, insult you, call your relatives, colleagues or employer, and threaten police action or public shaming.\n\nWhat RBI's rules say: lenders are responsible for their recovery agents. Agents must not harass or intimidate borrowers or their family, use abusive language, make threatening or anonymous calls, or contact people in your contact list. RBI has said agents shouldn't call borrowers before 8 am or after 7 pm. Loan apps cannot access your contacts or photos to pressure you.",
+  "whyItWorks": "Borrowers feel guilty about the debt and assume they have no rights. Fear of embarrassment makes them pay whatever is demanded.",
+  "protectionSteps": [
+   "Ask the agent for their name, agency, and authorisation letter from the lender.",
+   "Record calls and keep screenshots of threatening messages.",
+   "Complain in writing to the lender's grievance officer about the harassment.",
+   "If unresolved, complain to the RBI Ombudsman at cms.rbi.org.in; for threats or abuse, also go to the police.",
+   "Talk to the lender about restructuring the debt; dealing directly in writing reduces harassment."
+  ],
+  "evidenceLinks": [
+   "https://www.rbi.org.in",
+   "https://cms.rbi.org.in"
+  ]
+ },
+ {
+  "title": "Interest rates fell, but your home loan EMI didn't? Check what your loan is linked to",
+  "category": "MONEY",
+  "theTrick": "1. News says RBI has cut the repo rate, but your home loan rate hasn't changed.\n2. Your loan may be on an old benchmark (MCLR or base rate), which falls slowly, or the bank has raised your 'spread'.\n\nWhat RBI's rules say: since October 2019, new floating-rate retail loans from banks must be linked to an external benchmark like the repo rate (EBLR), and the rate must be reset at least once every three months. Old loans on MCLR or base rate don't move as quickly. Banks must allow you to switch to the external benchmark, sometimes for a fee.",
+  "whyItWorks": "Borrowers rarely re-check their loan after the first year, and banks don't actively tell old customers about cheaper options.",
+  "protectionSteps": [
+   "Check your loan statement for the benchmark (repo/EBLR, MCLR or base rate) and the spread.",
+   "If on MCLR or base rate, ask your bank in writing for the cost of switching to an external benchmark.",
+   "Compare with other banks; a balance transfer can be cheaper, and floating-rate loans have no prepayment penalty.",
+   "When rates fall, ask whether your EMI or tenure will reduce, and choose what suits you.",
+   "If the bank doesn't pass on cuts as per your agreement, complain to the RBI Ombudsman."
+  ],
+  "evidenceLinks": [
+   "https://www.rbi.org.in",
+   "https://cms.rbi.org.in"
+  ]
+ },
+ {
+  "title": "Taking a personal loan? The lender must give you a Key Fact Statement with the true yearly cost",
+  "category": "MONEY",
+  "theTrick": "1. A loan is advertised at '1% per month' or 'just ₹999 EMI'.\n2. Processing fees, insurance, documentation charges and GST are added on top, so the real cost is much higher.\n\nWhat RBI's rules say: since October 2024, banks and NBFCs must give every retail and MSME borrower a Key Fact Statement (KFS) before signing. The KFS must show the Annual Percentage Rate (APR), which includes the interest and all fees, plus a repayment schedule. Charges not mentioned in the KFS can't be collected without your consent. Digital loans also come with a cooling-off period during which you can exit by paying the principal and proportionate APR.",
+  "whyItWorks": "'Per month' rates and small EMIs hide the real yearly cost. Most borrowers sign without seeing a clear summary.",
+  "protectionSteps": [
+   "Always ask for the Key Fact Statement before signing, and compare the APR, not just the interest rate.",
+   "Check every fee listed; refuse charges not in the KFS.",
+   "For digital loans, use the cooling-off period if you change your mind.",
+   "Only borrow from RBI-regulated lenders; check NBFCs on rbi.org.in.",
+   "Complain to the RBI Ombudsman if you were charged fees not disclosed."
+  ],
+  "evidenceLinks": [
+   "https://www.rbi.org.in",
+   "https://cms.rbi.org.in"
+  ]
+ },
+ {
+  "title": "'No-cost EMI' isn't always free: where the interest is hiding",
+  "category": "MONEY",
+  "theTrick": "1. A phone or TV is offered on 'No-cost EMI'.\n2. The bank still charges interest. The seller gives an upfront discount equal to the interest, so the total looks the same.\n3. But you may lose the regular cash discount, pay a processing fee and GST on the interest, and some offers add charges.\n\nIn 2013, RBI said 'zero per cent interest' schemes don't really exist and asked banks to stop misleading practices, because the interest is just loaded into the product price or hidden in other ways.",
+  "whyItWorks": "'No-cost' sounds like a free loan. People compare the EMI amount, not the total paid.",
+  "protectionSteps": [
+   "Compare the total amount paid on EMI with the cash price after discounts.",
+   "Check the bank statement for interest charged and GST on interest.",
+   "Ask about processing fees and foreclosure charges.",
+   "On credit cards, an EMI purchase blocks your credit limit until repaid.",
+   "If misled, complain to the seller, the bank, and the National Consumer Helpline (1915)."
+  ],
+  "evidenceLinks": [
+   "https://www.rbi.org.in",
+   "https://consumerhelpline.gov.in"
+  ]
+ },
+ {
+  "title": "Your mutual fund 'advisor' may be quietly costing you lakhs: regular plans vs direct plans",
+  "category": "MONEY",
+  "theTrick": "1. A bank relationship manager or agent helps you invest in mutual funds for 'free'.\n2. They put you in the 'regular' plan of the fund, which pays them a commission every year from your investment.\n3. The same fund has a 'direct' plan with a lower expense ratio, because no commission is paid.\n\nSEBI has required every mutual fund scheme to offer a direct plan since 2013. Over 15–20 years, a difference of around 1% a year in expenses can add up to a large amount.",
+  "whyItWorks": "The advice feels free because you never see a bill; the commission is taken from returns silently.",
+  "protectionSteps": [
+   "Check your account statement: it says 'Regular' or 'Direct' next to each fund.",
+   "Compare the expense ratios of both plans on the fund house's website or AMFI.",
+   "If you don't need advice, you can invest in direct plans through the fund house or registrar platforms.",
+   "If you want advice, consider a SEBI-registered investment adviser who charges a fee instead of commission.",
+   "Switching plans may have tax and exit-load effects; check before moving."
+  ],
+  "evidenceLinks": [
+   "https://www.sebi.gov.in",
+   "https://www.amfiindia.com"
+  ]
+ },
+ {
+  "title": "'Double your money in 2 years, guaranteed': unregulated deposit schemes are banned, and you can lose everything",
+  "category": "MONEY",
+  "theTrick": "1. A local company, society, 'chit fund' or network scheme offers very high fixed returns: 3–5% a month, or double in a few years.\n2. Early investors get paid on time and bring in friends and relatives.\n3. One day the office closes. The 'returns' were paid using new investors' money.\n\nThe Banning of Unregulated Deposit Schemes Act, 2019 bans taking deposits under schemes not registered with a regulator. Advertising or promoting such schemes is also an offence.",
+  "whyItWorks": "High returns, local trust, and early payouts make it look safe. People invest because a neighbour 'already got paid'.",
+  "protectionSteps": [
+   "Ask which regulator the scheme is registered with (RBI, SEBI, IRDAI, state Registrar of Chits) and verify on that regulator's website.",
+   "Treat any 'guaranteed' high return as a warning sign.",
+   "Don't invest just because others are getting paid; that's how Ponzi schemes grow.",
+   "Report suspicious schemes to the police and through RBI's Sachet portal (sachet.rbi.org.in).",
+   "Keep all receipts and agreements if you've already invested."
+  ],
+  "evidenceLinks": [
+   "https://sachet.rbi.org.in",
+   "https://www.rbi.org.in"
+  ]
+ },
+ {
+  "title": "Your company deducts PF every month, but is it actually deposited? Check your EPF passbook",
+  "category": "MONEY",
+  "theTrick": "1. Your salary slip shows a Provident Fund deduction every month.\n2. Some employers deduct it but don't deposit it with EPFO, or deposit it late or partially.\n3. Employees find out years later, when they try to withdraw or transfer the money.\n\nYou can see every deposit in your EPF passbook using your UAN. Not depositing deducted contributions is a serious violation under the EPF Act.",
+  "whyItWorks": "Employees trust the payslip and never check the passbook.",
+  "protectionSteps": [
+   "Activate your UAN on the EPFO member portal and check your passbook every few months.",
+   "Make sure both the employee and employer shares appear each month.",
+   "If deposits are missing, ask HR in writing first.",
+   "If unresolved, file a grievance on EPFiGMS (epfigms.gov.in).",
+   "Keep salary slips as proof of deductions."
+  ],
+  "evidenceLinks": [
+   "https://www.epfindia.gov.in",
+   "https://epfigms.gov.in"
+  ]
+ },
+ {
+  "title": "Is the nominee the owner? Not always: what families get wrong about bank accounts and shares",
+  "category": "MONEY",
+  "theTrick": "1. A parent dies. The child named as nominee on the bank account or shares assumes the money is now theirs alone.\n2. Other legal heirs object, and families end up in disputes or court.\n\nWhat courts have said: for bank accounts and many other investments, a nominee receives the money from the bank, but holds it for the legal heirs, who are decided by the will or succession law. In 2023, the Supreme Court held in the Shakti Yezdani case that a nominee for shares does not become the absolute owner over the legal heirs.",
+  "whyItWorks": "People think nomination is the same as a will, so they never make a will.",
+  "protectionSteps": [
+   "Add nominees on every bank account, FD, demat and insurance policy; it makes claims faster.",
+   "Make a will if you want specific people to inherit specific assets.",
+   "As a nominee, keep the money safe and distribute it according to the will or succession law.",
+   "Keep a list of accounts and policies where family members can find it.",
+   "For disputes, consult a lawyer or legal aid (NALSA helpline 15100)."
+  ],
+  "evidenceLinks": [
+   "https://www.rbi.org.in",
+   "https://main.sci.gov.in"
+  ]
+ },
+ {
+  "title": "Paying TDS on your FD interest when your income is below the tax limit? Submit Form 15G or 15H",
+  "category": "MONEY",
+  "theTrick": "1. Your bank deducts TDS on fixed deposit interest once it crosses a threshold.\n2. If your total income is below the taxable limit, you then have to file a return to get it back, and many people never do.\n\nWhat the rules allow: if your total income is below the taxable limit, you can submit Form 15G (under 60) or Form 15H (senior citizens, 60+) to the bank at the start of each financial year, and the bank won't deduct TDS. TDS already deducted can be claimed back by filing an income tax return.",
+  "whyItWorks": "Bank staff don't always remind customers, and many retirees lose money to TDS every year without claiming refunds.",
+  "protectionSteps": [
+   "At the start of each financial year, submit Form 15G/15H to every bank where you have FDs (many banks allow it online).",
+   "Only submit it if you're eligible; a false declaration is an offence.",
+   "Check your Form 26AS/AIS on incometax.gov.in to see TDS deducted.",
+   "If TDS was deducted, file your income tax return to claim the refund.",
+   "Make sure your PAN is updated with the bank, or TDS can be deducted at a higher rate."
+  ],
+  "evidenceLinks": [
+   "https://www.incometax.gov.in"
+  ]
+ },
+ {
+  "title": "Insurance policy you didn't want? You have 30 days to return it and get your money back",
+  "category": "MONEY",
+  "theTrick": "1. You bought a life or health insurance policy in a hurry, or it was sold as an 'investment' or 'FD-like' plan.\n2. When the documents arrive, you realise it's not what you were told.\n\nWhat IRDAI's rules say: you have a free-look period to review the policy after receiving the documents. Under IRDAI's 2024 regulations, the free-look period is 30 days for most life and health policies. You can cancel within this time and get your premium back, minus small deductions like proportionate risk premium, medical exam costs and stamp duty.",
+  "whyItWorks": "People don't read policy documents when they arrive, and the free-look window quietly passes.",
+  "protectionSteps": [
+   "Read the policy document as soon as it arrives, especially the benefit illustration and lock-in.",
+   "If it isn't what you were promised, send a written free-look cancellation request within 30 days.",
+   "Keep proof of when you received the documents (email date or courier receipt).",
+   "If the insurer refuses, complain to its grievance cell, then on Bima Bharosa.",
+   "Escalate to the Insurance Ombudsman (cioins.co.in) if needed; it's free."
+  ],
+  "evidenceLinks": [
+   "https://www.irdai.gov.in",
+   "https://bimabharosa.irdai.gov.in",
+   "https://www.cioins.co.in"
+  ]
+ },
+ {
+  "title": "Health insurance claim rejected? The Insurance Ombudsman is free, and you don't need a lawyer",
+  "category": "MONEY",
+  "theTrick": "1. Your hospital claim is rejected or cut drastically: 'pre-existing disease', 'not medically necessary', 'room rent limit', 'reasonable and customary charges'.\n2. The insurer's reply is final-sounding, and many people give up.\n\nWhat you can do: first complain to the insurer's grievance officer. If you're not satisfied, or there's no reply within 30 days, you can complain to the Insurance Ombudsman. Ombudsman offices handle disputes about claims, delays and policy terms for individual policyholders, the service is free, and you don't need a lawyer. You can file online through the Council for Insurance Ombudsmen website.",
+  "whyItWorks": "Insurers know most people won't escalate. The Ombudsman system is not widely advertised.",
+  "protectionSteps": [
+   "Ask the insurer for the rejection reason in writing, with the exact policy clause.",
+   "Collect discharge summary, bills, prescriptions and the policy document.",
+   "Complain to the insurer's grievance cell and on IRDAI's Bima Bharosa portal.",
+   "If unresolved after 30 days, file with the Insurance Ombudsman at cioins.co.in within one year of the insurer's reply.",
+   "You can also approach the consumer commission."
+  ],
+  "evidenceLinks": [
+   "https://www.cioins.co.in",
+   "https://bimabharosa.irdai.gov.in",
+   "https://www.irdai.gov.in"
+  ]
+ },
+ {
+  "title": "Switching health insurers? Port your policy so you don't lose years of waiting period",
+  "category": "MONEY",
+  "theTrick": "1. Your health insurer raises premiums or rejects claims, and you want to change.\n2. A new insurer's agent tells you to just buy a fresh policy.\n3. With a new policy, waiting periods for pre-existing diseases and specific illnesses start again from zero.\n\nWhat IRDAI's portability rules say: you can port your health policy to another insurer at renewal and keep credit for waiting periods already served, up to the sum insured of your old policy. Apply to the new insurer before your renewal date.",
+  "whyItWorks": "Agents earn more selling new policies, and customers don't know portability exists.",
+  "protectionSteps": [
+   "Ask the new insurer specifically for 'portability' and confirm waiting-period credit in writing.",
+   "Apply well before renewal; the new insurer may ask for medical details.",
+   "Keep your current policy active until the new one is issued.",
+   "Disclose all health conditions honestly in the new proposal form.",
+   "If portability is refused unfairly, complain on Bima Bharosa or to the Insurance Ombudsman."
+  ],
+  "evidenceLinks": [
+   "https://www.irdai.gov.in",
+   "https://bimabharosa.irdai.gov.in"
+  ]
+ },
+ {
+  "title": "Why rent agreements are '11 months', and how to protect your security deposit",
+  "category": "HOUSING",
+  "theTrick": "1. Almost every rent agreement is made for 11 months.\n2. When you vacate, the landlord deducts large amounts from your security deposit for 'painting', 'damage' or 'cleaning', or delays the refund for months.\n\nWhy 11 months: under the Registration Act, leases of more than one year must be registered, which involves stamp duty and a visit to the sub-registrar. An 11-month agreement avoids that, but it also often means the agreement is weak on details. The central Model Tenancy Act, 2021 suggests capping the security deposit at two months' rent for residential property and requires a written agreement. Only some states have adopted it, so the rules vary.",
+  "whyItWorks": "Tenants sign whatever format the broker brings, and they rarely record the flat's condition when moving in.",
+  "protectionSteps": [
+   "Write in the agreement: deposit amount, refund timeline, what can be deducted, and notice period.",
+   "Take date-stamped photos and videos of the flat when you move in and when you leave.",
+   "Pay rent and deposit by bank transfer, and get receipts.",
+   "Check if your state has a tenancy law based on the Model Tenancy Act and its rent authority.",
+   "For unfair deductions, send a written notice; consider a consumer or civil complaint, or a Lok Adalat."
+  ],
+  "evidenceLinks": [
+   "https://mohua.gov.in",
+   "https://www.indiacode.nic.in"
+  ]
+ },
+ {
+  "title": "Builder selling you a 'covered parking' in the stilt area for lakhs? Courts and RERA say common areas can't be sold",
+  "category": "HOUSING",
+  "theTrick": "1. The builder charges ₹2–5 lakh extra for 'covered parking' or 'stilt parking' when you book a flat.\n2. Later, you discover the parking is part of the common area that belongs to all residents.\n\nWhat the law says: in Nahalchand Laloochand v. Panchali Co-op Housing Society (2010), the Supreme Court held that stilt parking spaces are common areas and the builder can't sell them separately as independent units. RERA also requires flats to be sold on carpet area, with common areas going to the residents' association. Rules on garages and covered parking can differ by state.",
+  "whyItWorks": "Buyers think parking is a separate product, like a flat. Paying for it seems normal because 'everyone pays'.",
+  "protectionSteps": [
+   "Ask the builder whether the parking is a 'garage' (separately sanctioned) or a common area; get it in writing.",
+   "Check the sanctioned plan and the RERA project page for parking details.",
+   "Don't pay separately for parking that's part of common areas.",
+   "Raise the issue with your residents' association and state RERA authority.",
+   "Keep all payment receipts mentioning parking."
+  ],
+  "evidenceLinks": [
+   "https://main.sci.gov.in",
+   "https://mohua.gov.in"
+  ]
+ },
+ {
+  "title": "'Pre-launch offer, book now at old price': why booking in a project without RERA registration is risky",
+  "category": "HOUSING",
+  "theTrick": "1. A builder or broker offers a 'pre-launch' or 'soft launch' price, 10–20% cheaper, for a project not yet launched.\n2. You pay a booking amount, sometimes in cash or to a broker.\n3. The project gets delayed, the design changes, approvals never come, and refunds are difficult because nothing is registered.\n\nWhat RERA says: under Section 3 of the RERA Act, 2016, a promoter can't advertise, market, book, sell or offer for sale any plot or flat in a project that needs registration, without first registering it with the state RERA authority. Registered projects have a RERA number you can check.",
+  "whyItWorks": "The discount feels like an insider deal, and buyers fear missing out on a 'hot' project.",
+  "protectionSteps": [
+   "Ask for the project's RERA registration number and verify it on your state RERA website.",
+   "Don't pay booking money for unregistered projects.",
+   "Check that the broker is also registered with RERA.",
+   "Pay only to the project's designated bank account and get proper receipts.",
+   "Report illegal pre-launch selling to your state RERA authority."
+  ],
+  "evidenceLinks": [
+   "https://mohua.gov.in",
+   "https://www.indiacode.nic.in"
+  ]
+ },
+ {
+  "title": "Buying land or a house? Check the encumbrance and land records before you pay a single rupee",
+  "category": "HOUSING",
+  "theTrick": "1. The seller shows a sale deed and says the property is 'clear'.\n2. You pay, and later find there's an existing bank loan on it, a court case, a family dispute, or it's sold to more than one person.\n\nWhat you can check: an Encumbrance Certificate from the sub-registrar's office shows registered transactions on the property, such as sales and mortgages, over a period of years. Many states also show land records (jamabandi, 7/12 extract, khatauni, patta) and mutation status online. Checking these shows whether the seller is the current recorded owner.",
+  "whyItWorks": "Buyers trust the seller or broker and don't know these records are available to them, often online.",
+  "protectionSteps": [
+   "Get the Encumbrance Certificate for at least the last 13–30 years from the sub-registrar office or your state's online portal.",
+   "Check the land records and mutation in the seller's name on your state's land record website.",
+   "Ask the seller for the full chain of title documents, not just the last sale deed.",
+   "Check for any bank loan; if there is one, make sure it's closed and the bank releases the documents before registration.",
+   "Consider a lawyer's title search for large purchases."
+  ],
+  "evidenceLinks": [
+   "https://dolr.gov.in",
+   "https://www.indiacode.nic.in"
+  ]
+ }
+]

@@ -51,8 +51,12 @@ class WebController(
     private val commentLimiter = RateLimiter(limitPerMinute = 5)
 
     @GetMapping("/")
-    fun home(model: Model): String {
-        model.addAttribute("posts", postService.listPublished(null, 0, 12).items)
+    fun home(@RequestParam(defaultValue = "0") page: Int, model: Model): String {
+        val result = postService.listPublished(null, page.coerceAtLeast(0), 24)
+        model.addAttribute("posts", result.items)
+        model.addAttribute("page", result.page)
+        model.addAttribute("hasNext", (result.page + 1L) * result.size < result.totalItems)
+        model.addAttribute("totalPosts", result.totalItems)
         return "home"
     }
 
