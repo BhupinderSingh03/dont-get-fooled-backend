@@ -64,3 +64,11 @@ Keep the token private: anyone with it can send messages as your bot.
 - [ ] Buy a domain and point it at Render (Settings → Custom Domains), then update `SITE_URL` and `CORS_ALLOWED_ORIGINS`
 - [ ] Submit `https://your-domain/sitemap.xml` in Google Search Console
 - [ ] Write the first 30 posts
+
+## Keeping the free site awake
+
+Render's free plan sleeps after 15 minutes with no visitors; the next visitor waits about a minute.
+`.github/workflows/keep-awake.yml` pings `/robots.txt` every 10 minutes. GitHub sometimes delays these runs,
+so for a reliable backup create a free job at https://cron-job.org that requests
+`https://dont-get-fooled.onrender.com/robots.txt` every 10 minutes.
+One always-on free service uses about 720–744 of Render's 750 free hours a month, so keep only this one service on the free plan.
