@@ -71,7 +71,7 @@ class WebController(
                 model.addAttribute("checkError", "Too many checks. Please wait a minute and try again.")
             else -> model.addAttribute("result", scamCheckService.check(message))
         }
-        return home(model)
+        return home(0, model)
     }
 
     @GetMapping("/posts/{key}")
