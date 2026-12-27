@@ -68,7 +68,8 @@ Keep the token private: anyone with it can send messages as your bot.
 ## Keeping the free site awake
 
 Render's free plan sleeps after 15 minutes with no visitors; the next visitor waits about a minute.
-`.github/workflows/keep-awake.yml` pings `/robots.txt` every 10 minutes. GitHub sometimes delays these runs,
-so for a reliable backup create a free job at https://cron-job.org that requests
-`https://dont-get-fooled.onrender.com/robots.txt` every 10 minutes.
+The app requests its own `/about` page every 10 minutes (`KeepAwake.kt`, needs `SITE_URL` to be set).
+It cannot wake itself if it does go to sleep, so also create a free job at https://cron-job.org that requests
+`https://dont-get-fooled.onrender.com/about` every 10 minutes.
+Do not ping `/robots.txt`: Render answers it itself while the app is asleep.
 One always-on free service uses about 720–744 of Render's 750 free hours a month, so keep only this one service on the free plan.
